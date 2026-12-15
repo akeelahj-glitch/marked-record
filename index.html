@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detroit River Board of Historical Verification</title>
+<meta name="claude:search" content="A fictional historical-society archive website for the Detroit River Board of Historical Verification, built for a design class. It follows the template of real museum and library sites: dark header, hero band, collection sub-menu, contact sidebar, staff lists and a large footer. Includes a marker record, verification statement, 51 attestor pages with scanned forms, finding aid, sources and a reveal page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=La+Belle+Aurore&family=Mrs+Saint+Delafield&family=Special+Elite&family=Montserrat:wght@300;400;600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the museum and library template. Dark header with utility links, hero band over an old map, collection sub-menu, record column plus a contact sidebar, large dark footer. Single light theme by choice. */
+:root{
+  --char:#212226; --steel:#4f7189; --copper:#d9704a; --alert:#c64348; --link:#1a5b94; --visited:#5b3a8c; --ink:#222; --grey:#f4f4f2; --rule:#d4d4cf; --muted:#595959; --mint:#86c597; --red:#8f1d1d;
+  --disp:"Montserrat",Arial,sans-serif; --body:"Nunito Sans",Arial,Helvetica,sans-serif; --type:"Special Elite","Courier New",monospace;
+  --hand:"La Belle Aurore","Brush Script MT",cursive; --sigf:"Mrs Saint Delafield","Brush Script MT",cursive; --fell:"IM Fell English",Georgia,serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.6 var(--body)}
+a{color:var(--link)} a:visited{color:var(--visited)} a:hover{color:#0d3a63}
+:focus-visible{outline:3px solid #f0a000;outline-offset:2px}
+h1,h2,h3{margin:0;color:#222}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px}
+.skip:focus{left:8px;z-index:20}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.util{display:flex;align-items:center;justify-content:flex-end}
+.util a.don,.util a.don:visited{background:var(--copper);padding:9px 18px;margin-left:26px;letter-spacing:.08em}
+.util a.don:hover{background:#c0603c;text-decoration:none}
+.rel td:first-child{white-space:nowrap;font-family:"Courier New",monospace;font-size:14.5px}
+.st{font-weight:700;font-size:13.5px;letter-spacing:.04em;text-transform:uppercase}
+.st.v{color:#1f6b3a}.st.p{color:#8a5a00}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center;margin:10px 0 8px;background:var(--grey);padding:22px}
+@media (max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}}
+.feat .kk{font:700 13px var(--disp);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.feat h2{margin-top:0!important}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:6px 0 10px}
+.tile,.tile:visited{display:block;border:1px solid var(--rule);border-top:6px solid var(--copper);padding:18px 18px 20px;text-decoration:none;color:var(--ink);background:#fff}
+.tile b{display:block;font:600 18px var(--disp);margin-bottom:6px}
+.tile span{font-size:16px;color:var(--muted)}
+.tile:hover{background:var(--grey)}
+header.top{position:relative;z-index:25}
+.dd{position:relative;padding-bottom:18px;margin-bottom:-18px}
+.dd .menu{display:block;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .22s ease,transform .22s ease,visibility 0s linear .22s;position:absolute;top:100%;left:-18px;min-width:270px;background:#fff;border-top:4px solid var(--copper);box-shadow:0 10px 24px rgba(0,0,0,.28);padding:8px 0;z-index:40}
+.dd.r .menu{left:auto;right:-18px}
+.dd:hover .menu,.dd:focus-within .menu{visibility:visible;opacity:1;transform:none;transition:opacity .22s ease,transform .22s ease,visibility 0s}
+@media (prefers-reduced-motion:reduce){.dd .menu{transition:none!important;transform:none}}
+nav.site .dd .menu a,nav.site .dd .menu a:visited,.util .dd .menu a,.util .dd .menu a:visited{display:block;margin:0;padding:11px 22px;color:#222;font:400 16px var(--disp);text-transform:none;letter-spacing:0;text-decoration:none;white-space:nowrap}
+nav.site .dd .menu a:hover,.util .dd .menu a:hover,nav.site .dd .menu a:focus,.util .dd .menu a:focus{background:var(--grey);color:#000;text-decoration:none}
+.util .dd{padding-bottom:0;margin-bottom:0;display:inline-block;margin-left:26px}
+.util .dd>a{margin-left:0}
+.util .dd .menu{top:100%;padding-top:8px}
+.util .dd{padding-bottom:14px;margin-bottom:-14px}
+.photo{margin:6px 0 24px;max-width:760px}
+.photo img{display:block;width:100%;height:auto;border:1px solid #b9ad8c}
+.photo figcaption{font-size:14.5px;color:var(--muted);padding-top:8px}
+.gen{color:#7a7a74;font-style:italic}
+.hero .shade-wrap.ph{position:absolute;inset:0;background:url(img/river-hero.jpg) center 62%/cover no-repeat}
+.hero .shade-wrap.ph svg{display:none}
+.hero.hp .shade{background:rgba(20,22,26,.42)}
+.hero.hp .in{padding-top:96px;padding-bottom:70px}
+.ck{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#212226;color:#fff;padding:16px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:15.5px;box-shadow:0 -2px 12px rgba(0,0,0,.25)}
+.ck span{flex:1 1 420px}.ck a,.ck a:visited{color:#fff}
+.ck button{font:700 13px var(--disp);text-transform:uppercase;letter-spacing:.08em;padding:11px 20px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.ck button.y{background:var(--copper);border-color:var(--copper)}
+.ck[hidden]{display:none}
+</style>
+</head>
+<body>
+<style>
+.alert{background:var(--alert);color:#fff;font-size:17px;position:relative;padding:14px 64px 14px 24px;text-align:left}
+.alert a,.alert a:visited{color:#fff;font-weight:700;text-decoration:none;margin-left:4px}
+.alert button{position:absolute;right:0;top:0;bottom:0;width:52px;background:rgba(0,0,0,.14);border:0;color:#fff;font:300 28px var(--disp);cursor:pointer}
+header.top{background:var(--char);color:#fff}
+.hd{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;padding:22px 0 0;flex-wrap:wrap}
+.logo{display:flex;gap:16px;align-items:center;text-decoration:none;color:#fff;padding-bottom:22px}
+.logo:visited{color:#fff}
+.logo .lt{font:400 18px/1.2 var(--disp);letter-spacing:.14em;text-transform:uppercase}
+.logo .lt b{font-weight:700;display:block}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:14px;margin-left:auto}
+@media (max-width:1228px){.logo{padding-left:24px}.hr{padding-right:24px}header.top nav.site{padding-left:24px;padding-right:24px}}
+@media (max-width:860px){.hr{width:100%;padding-left:24px;align-items:flex-end}.logo{padding-bottom:6px}.util{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px 0}.sbox{width:100%}.sbox input{flex:1;width:auto}}
+.util a,.util a:visited{color:#fff;font:700 13px var(--disp);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;margin-left:26px}
+.util a:hover{text-decoration:underline}
+.sbox{display:flex}
+.sbox input{font:17px var(--body);padding:12px 14px;border:0;width:300px;max-width:100%;background:#fff;color:#222}
+.sbox button{border:0;background:var(--copper);width:52px;cursor:pointer;display:grid;place-items:center}
+nav.site{width:100%;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px 34px;padding:6px 0 18px}
+nav.site a,nav.site a:visited{color:#fff;font:300 21px var(--disp);text-decoration:none}
+nav.site a:hover{text-decoration:underline;text-underline-offset:6px}
+.hero{position:relative;background:#27231d;color:#fff;overflow:hidden}
+.hero svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.hero .shade{position:absolute;inset:0;background:rgba(24,22,19,.8)}
+.hero .in{position:relative;padding:56px 24px 34px}
+.hero .k{font:400 26px var(--disp);margin:0 0 4px}
+.hero h1{font:300 clamp(36px,6vw,68px)/1.06 var(--disp);color:#fff;margin:0}
+.hero .s{font-size:17px;margin:14px 0 0;color:#e8e6e0;max-width:78ch}
+.subnav{background:var(--steel)}
+.subnav .wrap{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.subnav .wrap::-webkit-scrollbar{display:none}
+.subnav a,.subnav a:visited{color:#fff;font:400 16px var(--disp);text-decoration:none;padding:20px 0;margin-right:24px;white-space:nowrap;flex:none;border-bottom:4px solid transparent}
+.subnav a:hover{text-decoration:underline;text-underline-offset:5px}
+.subnav a[aria-current="page"]{border-bottom-color:#fff;font-weight:600}
+.page{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:56px;padding-top:6px;padding-bottom:70px;background:#fff}
+@media (max-width:900px){.page{grid-template-columns:minmax(0,1fr);gap:20px}}
+.crumbs{font-size:16px;color:var(--ink);padding:22px 0 8px}
+.crumbs a{color:var(--link)}
+.content h2{font:300 28px/1.2 var(--disp);text-transform:uppercase;margin:40px 0 12px;letter-spacing:.005em}
+.content h3{font:700 19px/1.3 var(--body);margin:24px 0 6px}
+.content p{margin:0 0 14px;max-width:70ch}
+.content ol,.content ul{max-width:70ch}
+.content .rule{border-top:1px solid var(--rule);margin:14px 0 22px}
+.side{padding-top:30px;border-left:1px solid var(--rule);padding-left:34px}
+@media (max-width:900px){.side{border-left:0;padding-left:0;border-top:1px solid var(--rule)}}
+.side h2{font:300 25px var(--disp);text-transform:uppercase;margin:0 0 12px;padding-bottom:10px;border-bottom:4px solid var(--mint)}
+.side p{margin:0 0 12px;font-size:17px}
+.side .row{display:flex;gap:10px;align-items:baseline;font-size:17px;padding:10px 0;border-top:1px solid var(--rule)}
+.side .row:first-of-type{border-top:0}
+.side .ch{color:#555;font-size:14px}
+table.meta{border-collapse:collapse;width:100%;font-size:16.5px;margin:0 0 10px}
+table.meta th{width:200px;text-align:left;vertical-align:top;background:var(--grey);border:1px solid var(--rule);padding:9px 12px;font-weight:700}
+table.meta td{border:1px solid var(--rule);padding:9px 12px;vertical-align:top}
+@media (max-width:600px){table.meta th{width:112px}}
+.object{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:26px;margin:8px 0 22px;align-items:start}
+@media (max-width:860px){.object{grid-template-columns:minmax(0,1fr)}}
+.object figure{margin:0;background:var(--grey);padding:14px}
+.object figcaption{font-size:14.5px;color:var(--muted);padding-top:10px}
+.object svg{display:block;width:100%;height:auto;border:1px solid #b9ad8c}
+.box{background:var(--grey);padding:16px 18px;font-size:16.5px;margin:0 0 18px}
+.box h3{font:700 14px var(--disp);margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em}
+.cite{font:14px/1.5 "Courier New",monospace;background:#fff;border:1px solid var(--rule);padding:10px 12px;margin:0 0 10px;overflow-wrap:anywhere}
+.btn,.btn:visited{display:inline-block;font:700 14px var(--disp);text-transform:uppercase;letter-spacing:.08em;padding:14px 26px;border:0;background:var(--copper);color:#fff;cursor:pointer;text-decoration:none}
+.btn:hover{background:#c0603c;color:#fff}
+.btn.alt,.btn.alt:visited{background:#fff;color:#222;border:2px solid #222;padding:12px 24px}
+.tools{display:flex;gap:16px;flex-wrap:wrap;align-items:end;margin:0 0 14px;font-size:15.5px}
+.tools label{display:flex;flex-direction:column;gap:4px;font-weight:700}
+.tools input,.tools select{font:17px var(--body);padding:9px 10px;border:1px solid #888;min-width:190px;background:#fff}
+.tools .count{margin-left:auto;color:var(--muted);font-weight:400}
+.tw{overflow-x:auto}
+table.list{border-collapse:collapse;width:100%;font-size:16px;min-width:680px}
+table.list th{background:var(--char);color:#fff;text-align:left;padding:10px 12px;font:600 13.5px var(--disp);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+table.list td{border-bottom:1px solid #dcdcd6;padding:10px 12px;vertical-align:top}
+table.list tr:nth-child(even) td{background:#f8f8f6}
+.pg{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0;font-size:16px;align-items:center}
+.pg button{font:16px var(--body);border:1px solid var(--rule);background:#fff;padding:5px 12px;cursor:pointer;color:var(--link)}
+.pg button[aria-current="true"]{background:var(--char);color:#fff;border-color:var(--char)}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin:10px 0 20px}
+.docs figure{margin:0}
+.docs figcaption{font-size:14.5px;color:var(--muted);padding-top:8px;max-width:60ch}
+.series{border:1px solid var(--rule);margin:0 0 10px}
+.series summary{cursor:pointer;padding:12px 16px;background:var(--grey);font-weight:700}
+.series div{padding:12px 18px;font-size:16.5px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0}
+.chips a{font:13.5px "Courier New",monospace;border:1px solid var(--rule);padding:1px 7px;text-decoration:none;background:#fff}
+ol.bib{margin:0;padding-left:1.7em}
+ol.bib li{margin:0 0 16px;max-width:80ch;padding-left:4px}
+ol.bib .m{display:block;font-size:14.5px;color:var(--muted)}
+.res{list-style:none;margin:0;padding:0}
+.res li{margin:0 0 16px;max-width:72ch}
+.res .d{font-size:15px;color:var(--muted)}
+.staff p{line-height:1.95;margin:0 0 6px}
+.reveal{border:3px solid var(--char);padding:26px 26px 20px;margin:8px 0 26px;background:#fff}
+.reveal h1{font:300 clamp(34px,6vw,60px)/1.05 var(--disp);margin:0 0 12px}
+.reveal .k{font:700 13px var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.nl{background:#000;color:#fff}
+.nl .wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;padding-top:44px;padding-bottom:44px}
+.nl span{font:300 clamp(20px,3vw,32px) var(--disp);text-transform:uppercase}
+.nl a,.nl a:visited{background:var(--mint);color:#fff;font:700 17px var(--disp);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:22px 70px;text-align:center;flex:none;width:min(100%,520px)}
+footer.site{background:#333;color:#fff;font-size:17px;padding:46px 0 26px}
+footer.site a,footer.site a:visited{color:#fff}
+footer.site .top{display:grid;grid-template-columns:1.1fr 1fr 1fr 150px;gap:30px;align-items:start}
+@media (max-width:900px){footer.site .top{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){footer.site .top{grid-template-columns:1fr}}
+footer.site h2{font:300 24px/1.15 var(--disp);text-transform:uppercase;margin:0 0 14px;color:#fff}
+footer.site .fl{font:700 16px var(--disp);letter-spacing:.08em;text-transform:uppercase;display:inline-block;border-bottom:4px solid var(--mint);padding-bottom:6px;margin-top:14px;text-decoration:none}
+.social{display:flex;gap:10px;flex-wrap:wrap}
+.social a{width:42px;height:42px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;font:700 15px var(--disp);text-decoration:none}
+footer.site hr{border:0;border-top:1px solid #666;margin:34px 0}
+footer.site .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+@media (max-width:760px){footer.site .cols{grid-template-columns:1fr 1fr}}
+footer.site .cols ul{list-style:none;margin:0;padding:0}
+footer.site .cols li{margin:0 0 14px;font-size:16px}
+footer.site .cols a{text-decoration:none}
+footer.site .cols a:hover{text-decoration:underline}
+footer.site .legal{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+footer.site .legal a{background:#444;font:700 14px var(--body);padding:8px 14px;text-decoration:none}
+footer.site .cms{text-align:right;font-size:15px;margin-top:20px}
+.chat{position:fixed;right:18px;bottom:18px;z-index:10}
+.chat button{width:66px;height:62px;border:0;border-radius:6px;background:var(--mint);cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.chat .p{position:absolute;right:0;bottom:74px;width:290px;background:#fff;border:1px solid #888;box-shadow:0 4px 18px rgba(0,0,0,.3);font-size:16px;display:none}
+.chat .p.open{display:block}
+.chat .p h3{font:600 15px var(--disp);background:var(--char);color:#fff;padding:12px 14px;margin:0}
+.chat .p div{padding:14px}
+/* scanned-document look */
+.scan{position:relative;background-color:#efe4c8;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .15 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 12% 8%,rgba(150,105,40,.28),transparent 38%),radial-gradient(ellipse at 92% 94%,rgba(120,80,30,.32),transparent 42%),radial-gradient(ellipse at 70% 20%,rgba(160,120,60,.14),transparent 30%);
+  box-shadow:0 1px 0 #fff inset,0 2px 8px rgba(0,0,0,.25),inset 0 0 60px rgba(110,70,20,.28);color:#2a2118}
+.scan.form{background-color:#f6f2e6;transform:rotate(-.5deg);padding:22px 24px 20px;font-family:var(--type);font-size:13.5px;line-height:1.7;box-shadow:0 1px 0 #fff inset,0 2px 8px rgba(0,0,0,.25),inset 0 0 40px rgba(110,70,20,.14)}
+.scan.form .fh{font:700 11px var(--body);letter-spacing:.1em;text-align:center;border-bottom:2px solid #2a2118;padding-bottom:5px}
+.scan.form .ft{font:700 13px var(--body);letter-spacing:.06em;text-align:center;margin:8px 0 12px}
+.scan.form .ln{display:grid;grid-template-columns:118px 1fr;gap:8px;border-bottom:1px dotted #7a6f5c}
+.scan.form .ln span:first-child{font:700 10.5px var(--body);letter-spacing:.05em;text-transform:uppercase;color:#5a5040;padding-top:3px}
+.scan.form .sgl{display:flex;align-items:flex-end;gap:12px;margin-top:20px}
+.scan.form .sg{font:40px/1 var(--sigf);color:#1b2a55;border-bottom:1px solid #2a2118;flex:1;padding:0 6px 2px;white-space:nowrap;overflow:hidden;transform:rotate(-2deg);transform-origin:left bottom}
+.stamp{position:absolute;right:12px;top:170px;border:3px double #1c3a82;color:#1c3a82;font:700 12px/1.25 var(--body);letter-spacing:.12em;text-align:center;padding:5px 10px;transform:rotate(-9deg);opacity:.72;mix-blend-mode:multiply}
+.stamp b{display:block;font-size:15px}
+.scan.ledger{padding:22px 22px 18px;font-family:var(--hand);font-size:18px;line-height:30px;background-image:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .15 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+  repeating-linear-gradient(transparent 0 29px,rgba(90,70,40,.35) 29px 30px),radial-gradient(ellipse at 6% 4%,rgba(130,85,30,.4),transparent 40%),radial-gradient(ellipse at 96% 98%,rgba(100,60,20,.45),transparent 45%)}
+.scan.ledger .lh{font:700 14px var(--fell);letter-spacing:.14em;text-align:center;line-height:22px;border-bottom:2px double #5a4630;margin-bottom:8px;padding-bottom:6px}
+.scan.ledger .r{display:grid;grid-template-columns:76px 1fr 86px;gap:10px}
+.scan.ledger .r span:last-child{text-align:right}
+.scan.ledger .r.void{color:#5a4a33}
+.scan.ledger .gap{font:italic 13px var(--fell);text-align:center;color:#6b5a40;line-height:24px;border-top:1px dashed #7a6850;border-bottom:1px dashed #7a6850;margin:3px 0}
+.scan.fares{padding:26px 24px 22px;text-align:center;font-family:var(--fell);background-color:#e9ddbc}
+.scan.fares .t1{font-size:13px;letter-spacing:.3em}
+.scan.fares .t2{font-size:28px;line-height:1.1;margin:6px 0 4px;letter-spacing:.04em}
+.scan.fares hr{border:0;border-top:2px double #4a3b26;margin:10px 20px}
+.scan.fares .fr{display:flex;justify-content:space-between;gap:12px;font-size:17px;max-width:300px;margin:4px auto;border-bottom:1px dotted #6b5a40}
+.scan.fares .sm{font-size:13px;font-style:italic;margin-top:10px}
+.mark{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:700 10px var(--body);letter-spacing:.14em;color:rgba(70,40,10,.55)}
+.plaque{position:relative;width:100%;max-width:420px;margin:0 auto;padding:22px 24px 20px;color:#efe6cf;text-align:center;
+ background:radial-gradient(ellipse at 30% 10%,#3b392f,#25231c 70%);border:1px solid #111;border-radius:3px;
+ box-shadow:inset 0 0 0 6px #25231c,inset 0 0 0 8px #8f8467,inset 0 0 0 10px #25231c,0 4px 14px rgba(0,0,0,.45);font-family:Georgia,"Times New Roman",serif}
+.plaque .p1{font-size:30px;letter-spacing:.14em;font-weight:700;margin:8px 0 2px;color:#f6edd3;text-shadow:0 1px 0 #000,0 -1px 0 #6e6650}
+.plaque .p2{font-size:19px;letter-spacing:.1em;margin:0}
+.plaque .p3{font-size:13px;font-style:italic;color:#c9bf9f;margin:2px 0 10px}
+.plaque .eng{display:block;width:calc(100% - 20px);max-width:340px;height:auto;margin:6px auto 10px}
+.plaque hr{border:0;border-top:1px solid #8f8467;margin:8px 30px}
+.plaque .pb{font-size:14.5px;line-height:1.5;text-align:left;margin:10px 4px}
+.plaque .pv{font-size:12.5px;letter-spacing:.06em;font-weight:700;margin:12px 4px 4px;text-transform:uppercase;color:#f6edd3}
+.plaque .pf{font-size:11.5px;font-style:italic;color:#c9bf9f;margin:2px 4px 8px}
+.plaque .qr{display:flex;align-items:center;justify-content:center;gap:10px;font-size:12px;margin-top:8px}
+.plaque .qr svg{background:#efe6cf;padding:4px;border-radius:2px;width:84px!important;height:84px!important;flex:none;border:0}
+.plaque .pc{font-size:9.5px;letter-spacing:.08em;color:#8f8467;margin-top:8px;border-top:1px solid #4b4637;padding-top:5px}
+dl.mk{margin:0 0 16px;font-size:15px}
+dl.mk dt{font-weight:700;margin-top:12px}
+dl.mk dd{margin:2px 0 0;max-width:74ch}
+.inscr{border-left:4px solid var(--navy);background:var(--grey);padding:10px 16px;max-width:72ch;margin:4px 0 14px}
+.inscr p{margin:0 0 .7em}
+.pgnote{font-size:12.5px;color:var(--muted);margin-top:30px;padding-top:8px;border-top:1px solid var(--rule)}
+
+.dl-fix{}
+</style>
+
+<a class="skip" href="#content">Skip to main content</a>
+<div class="alert" id="alert"><span>The reference collection will be closed December 24 through January 2. <a href="#contact">Learn More &rarr;</a></span><button type="button" id="alertx" aria-label="Dismiss this notice">&times;</button></div>
+<header class="top">
+  <div class="wrap hd">
+    <a class="logo" href="#home" aria-label="Detroit River Board of Historical Verification, home">
+      <svg width="64" height="64" viewBox="0 0 120 120" role="img" aria-label="Board crest">
+        <defs><path id="ring" d="M60 60 m-43 0 a43 43 0 1 1 86 0 a43 43 0 1 1 -86 0"/></defs>
+        <circle cx="60" cy="60" r="57" fill="#fff"/><circle cx="60" cy="60" r="52" fill="none" stroke="#212226" stroke-width="1.6"/>
+        <text font-family="Montserrat,Arial,sans-serif" font-size="8.6" font-weight="700" fill="#212226"><textPath href="#ring" textLength="262" lengthAdjust="spacing">DETROIT RIVER BOARD OF HISTORICAL VERIFICATION &#183;</textPath></text>
+        <path d="M34 63 q6 -6 13 0 t13 0 t13 0 t13 0" fill="none" stroke="#212226" stroke-width="2.6"/>
+        <path d="M38 72 q5 -5 11 0 t11 0 t11 0 t11 0" fill="none" stroke="#212226" stroke-width="1.8" opacity=".6"/>
+        <text x="60" y="53" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="17" fill="#212226">1958</text>
+      </svg>
+      <span class="lt"><b>Detroit River</b>Board of Historical<br>Verification</span>
+    </a>
+    <div class="hr">
+      <div class="util"><a href="#contact">Request an Appointment</a><a href="#contact">Hours</a><div class="dd r ut"><a href="#donate" aria-haspopup="true">Support</a><div class="menu" role="menu"><a href="#donate">Donate</a><a href="#member">Become a Member</a><a href="#volunteer">Volunteer</a></div></div><a class="don" href="#donate">Donate</a></div>
+      <form class="sbox" id="findform" role="search"><input id="q" type="search" placeholder="Start your search..." aria-label="Search the records" autocomplete="off"><button type="submit" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button></form>
+    </div>
+    <nav class="site" aria-label="Site"><div class="dd"><a href="#marker" aria-haspopup="true">Markers</a><div class="menu" role="menu"><a href="#marker">Marker Record</a><a href="#statement">Verification Statement</a><a href="#finding-aid">Finding Aid</a></div></div><div class="dd"><a href="#statement" aria-haspopup="true">Research</a><div class="menu" role="menu"><a href="#statement">Verification Statements</a><a href="#roster">Attestors</a><a href="#finding-aid">Finding Aids</a><a href="#sources">Sources</a><a href="#search">Search the records</a></div></div><div class="dd"><a href="#finding-aid" aria-haspopup="true">Collections</a><div class="menu" role="menu"><a href="#finding-aid">Finding Aid DRBHV-FA-0147</a><a href="#sources">Sources</a><a href="#contact">Request an appointment</a></div></div><div class="dd"><a href="#roster" aria-haspopup="true">Attestors</a><div class="menu" role="menu"><a href="#roster">All 51 attestors</a><a href="#search">Search attestors</a></div></div><div class="dd r"><a href="#about" aria-haspopup="true">About</a><div class="menu" role="menu"><a href="#about">About the Board</a><a href="#standard">Standard of Attestation</a><a href="#appeals">Appeals</a><a href="#staff">Our Staff</a><a href="#trustees">Board of Trustees</a><a href="#careers">Careers at the Board</a></div></div><div class="dd r"><a href="#contact" aria-haspopup="true">Contact</a><div class="menu" role="menu"><a href="#contact">Contact Us</a><a href="#contact">Request an Appointment</a><a href="#contact">Hours</a></div></div></nav>
+  </div>
+</header>
+<section class="hero" aria-label="Page title"><div class="shade-wrap" id="herobg"></div><div class="shade"></div><div class="wrap in" id="hero"></div></section>
+<nav class="subnav" aria-label="Collection"><div class="wrap" id="nav">
+  <a href="#marker" data-r="marker">Marker Record</a><a href="#statement" data-r="statement">Verification Statement</a><a href="#roster" data-r="roster">Attestors</a><a href="#finding-aid" data-r="finding-aid">Finding Aid</a><a href="#sources" data-r="sources">Sources</a><a href="#about" data-r="about">About the Board</a>
+</div></nav>
+
+<div class="wrap page" id="content">
+  <div class="content" id="view"></div>
+  <aside class="side" aria-label="Contact">
+    <h2>Contact Us</h2>
+    <p><b>Detroit River Board of Historical Verification</b><br>Reference Collection<br>Detroit, MI 48226</p>
+    <div class="row"><span class="ch">&rsaquo;</span><a href="#contact">Request an Appointment</a></div>
+    <div class="row"><span class="ch">&rsaquo;</span><a href="#contact">Send a message to the reference desk</a></div>
+    <div class="row"><span class="ch">&#9990;</span><span>(313) 555-0147</span></div>
+    <p style="margin-top:10px;font-size:15.5px;color:#555">Tuesday to Thursday, 10 a.m. to 4 p.m., by appointment.</p>
+  </aside>
+</div>
+
+<div class="nl"><div class="wrap"><span>Bring some Detroit River history into your inbox</span><a href="#contact">Subscribe to our newsletter</a></div></div>
+<footer class="site"><div class="wrap">
+  <div class="top">
+    <div><svg width="150" height="150" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring2" d="M60 60 m-43 0 a43 43 0 1 1 86 0 a43 43 0 1 1 -86 0"/></defs><circle cx="60" cy="60" r="57" fill="#fff"/><circle cx="60" cy="60" r="52" fill="none" stroke="#212226" stroke-width="1.6"/><text font-family="Montserrat,Arial,sans-serif" font-size="8.6" font-weight="700" fill="#212226"><textPath href="#ring2" textLength="262" lengthAdjust="spacing">DETROIT RIVER BOARD OF HISTORICAL VERIFICATION &#183;</textPath></text><path d="M34 63 q6 -6 13 0 t13 0 t13 0 t13 0" fill="none" stroke="#212226" stroke-width="2.6"/><path d="M38 72 q5 -5 11 0 t11 0 t11 0 t11 0" fill="none" stroke="#212226" stroke-width="1.8" opacity=".6"/><text x="60" y="53" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="17" fill="#212226">1958</text></svg>
+    <p style="margin:14px 0 6px;font-size:16px">Copyright 2026 Detroit River Board of Historical Verification, All Rights Reserved.</p>
+    <div class="legal"><a href="#legal">Privacy Policy</a><a href="#legal">Cookie Policy</a><a href="#legal">Terms and Conditions</a></div></div>
+    <div><h2>Reference Collection</h2><p style="margin:0 0 4px">Detroit, MI 48226</p><p style="margin:0"><a href="#contact">(313) 555-0147</a> (Phone)</p><a class="fl" href="#contact">Request an appointment</a></div>
+    <div><h2>Marker 0147</h2><p style="margin:0 0 4px">First Crossing</p><p style="margin:0">Detroit RiverWalk</p><a class="fl" href="#marker">View marker</a></div>
+    <div class="social" aria-label="Social media"><a href="#about" aria-label="Facebook">f</a><a href="#about" aria-label="Instagram">ig</a><a href="#about" aria-label="YouTube">&#9654;</a><a href="#about" aria-label="LinkedIn">in</a></div>
+  </div>
+  <hr>
+  <div class="cols">
+    <div><h2>About</h2><ul><li><a href="#contact">Contact Us</a></li><li><a href="#trustees">Board of Trustees</a></li><li><a href="#staff">Our Staff</a></li><li><a href="#careers">Careers at the Board</a></li></ul></div>
+    <div><h2>Research</h2><ul><li><a href="#statement">Verification Statements</a></li><li><a href="#roster">Attestors</a></li><li><a href="#finding-aid">Finding Aids</a></li><li><a href="#sources">Sources</a></li></ul></div>
+    <div><h2>Markers</h2><ul><li><a href="#marker">Marker Record</a></li><li><a href="#standard">Standard of Attestation</a></li><li><a href="#appeals">Appeals</a></li></ul></div>
+    <div><h2>Support</h2><ul><li><a href="#donate">Donate</a></li><li><a href="#member">Become a Member</a></li><li><a href="#volunteer">Volunteer</a></li></ul></div>
+  </div>
+  <div class="cms"><a href="#colophon">Colophon</a> &nbsp;&nbsp; <a href="#about">CMS Login</a></div>
+</div></footer>
+<div class="ck" id="ck" role="region" aria-label="Cookie notice"><span>We use cookies to understand how researchers use this site. See our <a href="#legal">Cookie Policy</a>.</span><button type="button" id="ckn">Decline</button><button type="button" class="y" id="cky">Accept</button></div>
+<div class="chat"><div class="p" id="chatp"><h3>Ask the Reference Desk</h3><div>The reference desk is offline. Call (313) 555-0147 Tuesday to Thursday, 10 a.m. to 4 p.m., or request an appointment.</div></div><button type="button" id="chatb" aria-label="Open chat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg></button></div>
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var pad=function(n){return (n<10?"0":"")+n};
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var MON3=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+
+var FIRST=["Margaret","Thomas","Eleanor","Raymond","Priya","Daniel","Naomi","Gerald","Constance","Walter","Imani","Henry","Lucille","Anselm","Dolores","Franklin","Mei","Joseph","Ruth","Carlos","Beatrice","Alan","Yvonne","Lionel","Harriet","Samuel","Teresa","Wendell","Agnes","Victor","Gloria","Percival","Lorraine","Desmond","Ingrid","Marcus","Odile","Ellis","Rosalind","Kenji","Fatima","Leonard","Camille","Booker","Nadine","Arthur","Simone","Gideon","Helen","Rufus","Joan"];
+var LAST=["Abernathy","Boucher","Castellano","Dunmore","Eastlake","Fontaine","Gallagher","Hargrove","Iverson","Jankowski","Kessler","Lindqvist","Maddox","Nakamura","Okafor","Pruitt","Quigley","Rasmussen","Sorensen","Thibault","Underhill","Vasquez","Whitcomb","Yoder","Zielinski","Ainsley","Bellamy","Corrigan","Ellsworth","Fairbanks","Grantham","Holloway","Ingram","Jessup","Kowalczyk","Langston","Montague","Novak","Osgood","Prescott","Radcliffe","Stanhope","Tavares","Upshaw","Varga","Wexler","Yarborough","Alder","Brannigan","Cavanaugh","Dellinger"];
+var INST=["Pointe Aux Roches College","Lake Saint Clair University","Marais Institute of History","Wyandot Strait College","Maumee Valley Institute","Bois Blanc University","Huron Shore College","Rouge River University","Portage Lakes Institute","Sandwich Archive Society"];
+var TITLE=["Professor of History","Associate Professor of History","Senior Research Fellow","Curator of Manuscripts","Independent Scholar","Professor Emerita","Archivist and Historian","Research Associate"];
+var FIELD=["Colonial Great Lakes trade","River transport and navigation","French-Canadian settlement","Fur trade economics","Material culture of boats","Land and property records","Notarial and parish records","Fire and loss in early Detroit","Historical cartography","Oral history methods"];
+var SER=[
+ {id:"A",t:"Ferry ledger, 1791–1799",d:"One volume of daily entries recording passengers and goods carried, with fees. Cited in later accounts as “the river book.” A reconstructed page is shown below."},
+ {id:"B",t:"Parish register notation",d:"A single marginal note recording that M. Lacroix carried a party across on the day of a burial. The register page does not survive."},
+ {id:"C",t:"Landing sketch",d:"A pencil sketch of the landing place and the boat, drawn from memory by a later resident and described to the Board by three attestors."},
+ {id:"D",t:"Fee table",d:"A posted schedule of fees for persons, horses and cattle, noted as hanging at the landing. A reconstructed text is shown below."},
+ {id:"E",t:"Letters to a merchant on the opposite shore",d:"Three letters in French concerning delayed passage in a wet autumn. Their existence is reported in two later finding aids."}
+];
+var H=[];
+for(var i=0;i<51;i++){
+  var f=FIRST[i], l=LAST[(i*7+3)%51], r=rng(hash(f+l));
+  var m=Math.floor(i*1.25), yr=2019+Math.floor((2+m)/12), mo=(2+m)%12, day=((i*7)%26)+1;
+  var a=i%5, b=(i*3+1)%5; if(b===a) b=(a+2)%5;
+  H.push({i:i,id:"h-"+pad(i+1),no:pad(i+1),name:f+" "+l,first:f,last:l,
+    inst:INST[Math.floor(r()*INST.length)],title:TITLE[Math.floor(r()*TITLE.length)],
+    field:FIELD[(i*3+Math.floor(r()*3))%FIELD.length],
+    date:MONTHS[mo]+" "+day+", "+yr,ts:new Date(yr,mo,day).getTime(),mo:mo,day:day,yr:yr,basis:[SER[a].id,SER[b].id],rot:(r()*4-2).toFixed(1)});
+}
+var SRC=[
+ {t:"Informal Crossings on the Detroit River, 1780–1805",au:3,j:"Journal of Great Lakes River Trade 12 (1974): 41–78."},
+ {t:"Boatmen Without Licenses: The Lacroix Problem",au:17,j:"Proceedings of the Wyandot Strait Historical Colloquium (1981): 103–131."},
+ {t:"A Reconstruction of the Detroit Ferry Trade After the Fire",au:8,j:"Detroit River Studies 4, no. 2 (1988): 9–44."},
+ {t:"Michael Cross and the English-Language Record",au:29,j:"Notes on Early Detroit 19 (1994): 15–27."},
+ {t:"Ledgers We Do Not Have: Method in Fire-Loss History",au:41,j:"Archival Practice Quarterly 31, no. 1 (2003): 52–90."},
+ {t:"Landing Places of the Early Detroit River",au:12,j:"Detroit River Studies 17 (2009): 211–246."},
+ {t:"The Board’s Standard of Attestation: A Commentary",au:22,j:"Board of Historical Verification, Occasional Paper 6 (2016)."},
+ {t:"Verification Statement VS-2025-0147: First Crossing, Michel Lacroix",au:0,j:"Detroit River Board of Historical Verification (2025)."}
+];
+var ROUTES=["home","statement","roster","finding-aid","sources","about","colophon"];
+var TOTAL_PAGES=ROUTES.length+51;
+/* Clue pages opened (0-5) by each real reader who tested the site and reported back. Empty = comparison hidden. */
+var COLLECTOR_URL="https://script.google.com/macros/s/AKfycbxeZui2paOWacI7KCSqY97ZvhTDIwUGA5IUB4q1kQuNHwG9jrlWVRrF1KPbUE28OMIA/exec";
+var COHORT=[];
+function cmpHtml(counts,caught,note){
+ var n=counts.reduce(function(a,b){return a+b},0);if(!n)return"";
+ var less=0,same=counts[caught]||0,i;for(i=0;i<caught;i++)less+=counts[i]||0;
+ var more=n-less-same;
+ return '<p><b>Compared with '+n+' other reader'+(n===1?'':'s')+':</b> '+less+' opened fewer clue pages than you, '+same+' opened the same number, and '+more+' opened more. '+(counts[5]||0)+' opened all five.</p><p style="font-size:15px">'+note+'</p>';
+}
+function initCompare(caught){
+ var el=document.getElementById("cmp");if(!el)return;
+ if(COLLECTOR_URL){
+  var key="mr_sent",sent=false;try{sent=sessionStorage.getItem(key)==="1"}catch(e){}
+  var go=function(){
+   fetch(COLLECTOR_URL+"?action=stats").then(function(r){return r.json()}).then(function(d){
+    var c=(d&&d.counts)||[];while(c.length<6)c.push(0);
+    var cur=document.getElementById("cmp");if(cur)cur.innerHTML=cmpHtml(c.map(Number),caught,"Counts come from earlier visitors to this site. Each visit adds one anonymous number.")||'<p style="font-size:15px">No other visits are recorded yet.</p>';
+   }).catch(function(err){var cur=document.getElementById("cmp");if(cur)cur.innerHTML='<p style="font-size:15px">The comparison could not be loaded ('+String(err&&err.message||err)+').</p>'});
+  };
+  if(!sent){
+   fetch(COLLECTOR_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({c:caught})}).then(function(){try{sessionStorage.setItem(key,"1")}catch(e){}go()}).catch(go);
+  }else go();
+ }else if(COHORT.length){
+  var c=[0,0,0,0,0,0];COHORT.forEach(function(x){c[x]++});
+  el.innerHTML=cmpHtml(c,caught,"These counts come from readers I asked to try the site and report how many clue pages they opened.");
+ }
+}
+
+
+/* ---------- the reconstructed map, drawn to look old ---------- */
+var MAP='<svg viewBox="0 0 760 520" role="img" aria-label="Sketch of the river and landing, reconstructed by the Board">'+
+'<defs>'+
+'<filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="3" result="n"/><feColorMatrix in="n" values="0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .18 0 0 0 .3 0"/></filter>'+
+'<filter id="blot" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="11" result="b"/><feColorMatrix in="b" values="0 0 0 0 .5 0 0 0 0 .32 0 0 0 0 .1 0 0 0 1.4 -.35"/></filter>'+
+'<filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="5" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="4"/></filter>'+
+'<radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="60%" stop-color="#7a5320" stop-opacity="0"/><stop offset="100%" stop-color="#5a3a12" stop-opacity=".5"/></radialGradient>'+
+'</defs>'+
+'<rect width="760" height="520" fill="#eadcb8"/><rect width="760" height="520" filter="url(#blot)" opacity=".55"/><rect width="760" height="520" filter="url(#paper)"/>'+
+'<g filter="url(#ink)" fill="none" stroke="#3a2c1a" stroke-linecap="round" stroke-linejoin="round">'+
+'<path d="M24 24 H736 V496 H24 Z" stroke-width="2.4"/><path d="M32 32 H728 V488 H32 Z" stroke-width=".9"/>'+
+'<path d="M-10 300 C130 245 250 330 400 285 S640 215 770 245" stroke-width="1.8"/>'+
+'<path d="M-10 392 C130 337 250 422 400 377 S640 307 770 337" stroke-width="1.8"/>'+
+'<g stroke-width=".8" opacity=".75"><path d="M50 322 q8 -5 16 0 t16 0"/><path d="M150 330 q8 -5 16 0 t16 0"/><path d="M300 352 q8 -5 16 0 t16 0"/><path d="M430 316 q8 -5 16 0 t16 0"/><path d="M560 300 q8 -5 16 0 t16 0"/><path d="M640 285 q8 -5 16 0 t16 0"/><path d="M220 372 q8 -5 16 0 t16 0"/><path d="M500 348 q8 -5 16 0 t16 0"/></g>'+
+'<g stroke-width=".7" opacity=".8"><path d="M60 270 l0 -26 M60 270 l-8 -14 M60 270 l8 -14"/><path d="M74 262 l0 -22 M74 262 l-7 -12 M74 262 l7 -12"/></g>'+
+'<g stroke-width="1.1"><path d="M182 262 h46 v-34 h-46 z"/><path d="M174 228 l31 -22 l31 22"/><path d="M252 266 h38 v-28 h-38 z"/><path d="M246 238 l25 -17 l25 17"/><path d="M312 280 h34 v-24 h-34 z"/><path d="M306 256 l23 -16 l23 16"/><path d="M366 288 h30 v-22 h-30 z"/><path d="M360 266 l21 -14 l21 14"/><path d="M128 262 h34 v-26 h-34 z"/><path d="M122 236 l23 -16 l23 16"/></g>'+
+'<g stroke-width=".9" stroke-dasharray="3 4"><path d="M118 304 C230 290 330 322 440 300"/></g>'+
+'<g stroke-width="1.2"><path d="M262 318 l1 -8 h22 l1 8 q-12 6 -24 0 z"/><path d="M274 310 l0 -18"/></g>'+
+'<path d="M262 306 C268 326 276 350 306 372" stroke-width="2.4" stroke-dasharray="1 7"/>'+
+'<path d="M300 362 l8 12 l5 -14" stroke-width="2"/>'+
+'<g stroke-width="1"><path d="M580 108 l0 -34 M580 108 l-34 0 M580 108 l34 0 M580 108 l0 34" /><circle cx="580" cy="108" r="22"/><path d="M580 74 l5 20 l-5 -6 l-5 6 z" fill="#3a2c1a"/></g>'+
+'<g stroke-width="1" stroke-dasharray="5 4"><path d="M150 140 H390 V214 C320 205 230 198 150 208 Z"/></g>'+
+'</g>'+
+'<g font-family="IM Fell English,Georgia,serif" fill="#2e2316">'+
+'<text x="380" y="66" text-anchor="middle" font-size="22" letter-spacing="3">A SKETCH OF THE RIVER</text>'+
+'<text x="380" y="92" text-anchor="middle" font-size="22" letter-spacing="3">AND LANDING</text>'+
+'<text x="380" y="114" text-anchor="middle" font-size="12.5" font-style="italic">reconstructed by the Board from descriptions in attestations 03, 12 and 29</text>'+
+'<text x="152" y="162" font-size="13" font-style="italic">The Settlement</text><text x="152" y="178" font-size="11.5" font-style="italic">before the Fire, 1805</text>'+
+'<text x="440" y="346" font-size="20" font-style="italic" transform="rotate(-8 440 346)">Detroit River</text>'+
+'<text x="188" y="312" font-size="11.5" font-style="italic">the Landing</text>'+
+'<text x="322" y="396" font-size="12.5" font-style="italic">Lacroix’s course</text>'+
+'<text x="60" y="430" font-size="14" letter-spacing="2">SANDWICH SIDE</text>'+
+'<text x="60" y="226" font-size="12" letter-spacing="2" opacity=".0">.</text>'+
+'<text x="574" y="82" font-size="12" text-anchor="middle">N.</text>'+
+'<text x="60" y="476" font-size="11.5" font-style="italic">Not to scale. The original sketch (series C) is lost.</text>'+
+'</g>'+
+'<rect x="24" y="24" width="712" height="472" fill="url(#vig)"/>'+
+'</svg>';
+
+/* ---------- scanned documents ---------- */
+function formScan(h){
+  var dt=MON3[h.mo]+" "+h.day+" "+h.yr;
+  return '<div class="scan form" style="transform:rotate('+(h.rot*0.4)+'deg)"><div class="fh">DETROIT RIVER BOARD OF HISTORICAL VERIFICATION</div><div class="ft">FORM AT-1 &middot; ATTESTATION OF SUFFICIENCY</div>'+
+  '<div class="ln"><span>Statement no.</span><span>VS-2025-0147</span></div>'+
+  '<div class="ln"><span>Claim</span><span>First Crossing, Michel Lacroix</span></div>'+
+  '<div class="ln"><span>Attestor</span><span>'+esc(h.name.toUpperCase())+'</span></div>'+
+  '<div class="ln"><span>Position</span><span>'+esc(h.title)+'</span></div>'+
+  '<div class="ln"><span>Affiliation</span><span>'+esc(h.inst)+'</span></div>'+
+  '<div class="ln"><span>Field</span><span>'+esc(h.field)+'</span></div>'+
+  '<div class="ln"><span>Series reviewed</span><span>'+h.basis.join(", ")+'</span></div>'+
+  '<div class="ln"><span>Finding</span><span>[X] Evidence sufficient<br>[&nbsp;&nbsp;] Evidence insufficient</span></div>'+
+  '<div class="sgl"><span style="font:700 10.5px var(--body);letter-spacing:.05em;text-transform:uppercase;color:#5a5040">Signed</span><div class="sg">'+esc(h.name)+'</div></div>'+
+  '<div class="stamp">RECEIVED<b>'+dt+'</b>DRBHV</div></div>';
+}
+function ledgerScan(){
+  return '<div class="scan ledger"><div class="lh">RIVER BOOK &middot; 1792</div>'+
+  '<div class="r"><span>May 14</span><span>2 hommes, 1 cheval</span><span>3s. 6d.</span></div>'+
+  '<div class="r"><span>May 14</span><span>a clerk, one trunk</span><span>1s. 6d.</span></div>'+
+  '<div class="r"><span>May 17</span><span>1 femme, 3 enfants</span><span>2s.</span></div>'+
+  '<div class="r"><span>May 17</span><span>2 bundles of skins</span><span>1s.</span></div>'+
+  '<div class="gap">the page is damaged here</div>'+
+  '<div class="r"><span>May 22</span><span>1 bull, across</span><span>4s.</span></div>'+
+  '<div class="r"><span>May 23</span><span>6 hommes, canoe</span><span>7s.</span></div>'+
+  '<div class="r"><span>May 25</span><span>none, wind high</span><span>—</span></div>'+
+  '<div class="mark">RECONSTRUCTED PAGE</div></div>';
+}
+function faresScan(){
+  return '<div class="scan fares"><div class="t1">AT THE LANDING</div><div class="t2">Fares for the Crossing</div><hr>'+
+  '<div class="fr"><span>A person</span><span>1s. 6d.</span></div>'+
+  '<div class="fr"><span>A person with baggage</span><span>2s.</span></div>'+
+  '<div class="fr"><span>A horse</span><span>3s.</span></div>'+
+  '<div class="fr"><span>Cattle, each</span><span>4s.</span></div>'+
+  '<div class="fr"><span>Goods, the hundredweight</span><span>6d.</span></div><hr>'+
+  '<div class="sm">No passage in a high wind. Payment before crossing.<br>M. L.</div><div class="mark">RECONSTRUCTED TEXT</div></div>';
+}
+
+/* ---------- state and helpers ---------- */
+var visited={},query="",rs={q:"",field:"all",sort:"n",page:1};
+var view=$("#view");
+function crumbs(list){return '<div class="crumbs"><a href="#home">Home</a>'+list.map(function(x){return ' &gt; '+(x[1]?'<a href="'+x[1]+'">'+esc(x[0])+'</a>':esc(x[0]))}).join("")+'</div>'}
+function chips(ids){return '<div class="chips">'+ids.map(function(n){return '<a href="#'+H[n].id+'" title="'+esc(H[n].name)+'">'+H[n].no+'</a>'}).join("")+'</div>'}
+function whoBy(sid){return H.filter(function(h){return h.basis.indexOf(sid)>-1}).map(function(h){return h.i})}
+function fieldCounts(){var c={};H.forEach(function(h){c[h.field]=(c[h.field]||0)+1});return c}
+
+/* ---------- views ---------- */
+
+function qrsvg(n,size){
+  var r=rng(hash("marker0147")),cell=n,g=[],i,j,out='';
+  function fin(x,y){out+='<rect x="'+x+'" y="'+y+'" width="7" height="7" fill="#111"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="5" height="5" fill="#efe6cf"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3" fill="#111"/>'}
+  for(i=0;i<cell;i++)for(j=0;j<cell;j++){
+    var inF=(i<8&&j<8)||(i<8&&j>=cell-8)||(i>=cell-8&&j<8);
+    if(!inF&&r()>.52)out+='<rect x="'+j+'" y="'+i+'" width="1" height="1" fill="#111"/>';
+  }
+  fin(0,0);fin(cell-7,0);fin(0,cell-7);
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+cell+' '+cell+'" shape-rendering="crispEdges" role="img" aria-label="QR code">'+out+'</svg>';
+}
+function plaque(){
+  return '<div class="plaque"><div class="p1">FIRST CROSSING</div><div class="p2">MICHEL LACROIX</div><div class="p3">Boatman, fl. 1791–1805</div>'+
+  '<svg class="eng" viewBox="0 0 300 82" role="img" aria-label="Engraving of a boatman poling a flat-bottomed boat across a river" fill="none" stroke="#c9bf9f" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="3" width="280" height="76" fill="none" stroke-width="1.2"/><rect x="13" y="6" width="274" height="70" fill="none" stroke-width=".5"/><line x1="14" y1="6" x2="286" y2="6" stroke-width=".5" opacity="0.55"/><line x1="14" y1="9" x2="286" y2="9" stroke-width=".5" opacity="0.50"/><line x1="14" y1="12" x2="286" y2="12" stroke-width=".5" opacity="0.45"/><line x1="14" y1="15" x2="286" y2="15" stroke-width=".5" opacity="0.40"/><line x1="14" y1="18" x2="286" y2="18" stroke-width=".5" opacity="0.35"/><line x1="14" y1="21" x2="286" y2="21" stroke-width=".5" opacity="0.30"/><line x1="14" y1="24" x2="286" y2="24" stroke-width=".5" opacity="0.25"/><line x1="14" y1="27" x2="286" y2="27" stroke-width=".5" opacity="0.20"/><line x1="14" y1="31" x2="286" y2="31" stroke-width=".9"/><line x1="14" y1="33" x2="286" y2="33" stroke-width=".9"/><line x1="14" y1="35" x2="286" y2="35" stroke-width=".9"/><line x1="14" y1="37" x2="286" y2="37" stroke-width=".9"/><line x1="18" y1="31" x2="18" y2="27" stroke-width=".8"/><line x1="25" y1="31" x2="25" y2="28" stroke-width=".8"/><line x1="32" y1="31" x2="32" y2="24" stroke-width=".8"/><line x1="39" y1="31" x2="39" y2="25" stroke-width=".8"/><line x1="46" y1="31" x2="46" y2="26" stroke-width=".8"/><line x1="53" y1="31" x2="53" y2="27" stroke-width=".8"/><line x1="60" y1="31" x2="60" y2="28" stroke-width=".8"/><line x1="67" y1="31" x2="67" y2="24" stroke-width=".8"/><line x1="74" y1="31" x2="74" y2="25" stroke-width=".8"/><line x1="81" y1="31" x2="81" y2="26" stroke-width=".8"/><line x1="88" y1="31" x2="88" y2="27" stroke-width=".8"/><line x1="95" y1="31" x2="95" y2="28" stroke-width=".8"/><line x1="102" y1="31" x2="102" y2="24" stroke-width=".8"/><line x1="109" y1="31" x2="109" y2="25" stroke-width=".8"/><line x1="116" y1="31" x2="116" y2="26" stroke-width=".8"/><line x1="123" y1="31" x2="123" y2="27" stroke-width=".8"/><line x1="130" y1="31" x2="130" y2="28" stroke-width=".8"/><line x1="137" y1="31" x2="137" y2="24" stroke-width=".8"/><line x1="144" y1="31" x2="144" y2="25" stroke-width=".8"/><line x1="151" y1="31" x2="151" y2="26" stroke-width=".8"/><line x1="158" y1="31" x2="158" y2="27" stroke-width=".8"/><line x1="165" y1="31" x2="165" y2="28" stroke-width=".8"/><line x1="172" y1="31" x2="172" y2="24" stroke-width=".8"/><line x1="179" y1="31" x2="179" y2="25" stroke-width=".8"/><line x1="186" y1="31" x2="186" y2="26" stroke-width=".8"/><line x1="193" y1="31" x2="193" y2="27" stroke-width=".8"/><line x1="200" y1="31" x2="200" y2="28" stroke-width=".8"/><line x1="207" y1="31" x2="207" y2="24" stroke-width=".8"/><line x1="214" y1="31" x2="214" y2="25" stroke-width=".8"/><line x1="221" y1="31" x2="221" y2="26" stroke-width=".8"/><line x1="228" y1="31" x2="228" y2="27" stroke-width=".8"/><line x1="235" y1="31" x2="235" y2="28" stroke-width=".8"/><line x1="242" y1="31" x2="242" y2="24" stroke-width=".8"/><line x1="249" y1="31" x2="249" y2="25" stroke-width=".8"/><line x1="256" y1="31" x2="256" y2="26" stroke-width=".8"/><line x1="263" y1="31" x2="263" y2="27" stroke-width=".8"/><line x1="270" y1="31" x2="270" y2="28" stroke-width=".8"/><line x1="277" y1="31" x2="277" y2="24" stroke-width=".8"/><polyline points="14,43.3 20,43.0 26,42.3 32,41.5 38,40.9 44,40.7 50,41.1 56,41.9 62,42.7 68,43.2 74,43.2 80,42.7 86,41.8 92,41.1 98,40.7 104,40.9 110,41.6 116,42.4 122,43.1 128,43.3 134,42.9 140,42.2 146,41.4 152,40.8 158,40.7 164,41.2 170,42.1 176,42.8 182,43.3 188,43.2 194,42.5 200,41.7 206,41.0 212,40.7 218,41.0 224,41.7 230,42.5 236,43.2 242,43.3 248,42.9 254,42.1 260,41.3 266,40.8 272,40.8 278,41.3 284,42.2" fill="none" stroke-width="0.50"/><polyline points="14,44.9 20,44.1 26,43.7 32,43.9 38,44.5 44,45.4 50,46.1 56,46.3 62,46.0 68,45.2 74,44.4 80,43.8 86,43.7 92,44.2 98,45.0 104,45.8 110,46.3 116,46.2 122,45.6 128,44.7 134,44.0 140,43.7 146,44.0 152,44.7 158,45.5 164,46.1 170,46.3 176,45.9 182,45.1 188,44.3 194,43.8 200,43.8 206,44.3 212,45.2 218,45.9 224,46.3 230,46.1 236,45.4 242,44.6 248,43.9 254,43.7 260,44.0 266,44.8 272,45.6 278,46.2 284,46.3" fill="none" stroke-width="0.57"/><polyline points="14,46.7 20,47.2 26,48.0 32,48.8 38,49.3 44,49.2 50,48.6 56,47.7 62,47.0 68,46.7 74,46.9 80,47.6 86,48.5 92,49.1 98,49.3 104,48.9 110,48.1 116,47.3 122,46.8 128,46.8 134,47.3 140,48.1 146,48.9 152,49.3 158,49.1 164,48.5 170,47.6 176,46.9 182,46.7 188,47.0 194,47.8 200,48.6 206,49.2 212,49.3 218,48.8 224,48.0 230,47.2 236,46.7 242,46.8 248,47.4 254,48.3 260,49.0 266,49.3 272,49.0 278,48.3 284,47.5" fill="none" stroke-width="0.64"/><polyline points="14,51.5 20,52.1 26,52.3 32,51.9 38,51.1 44,50.3 50,49.8 56,49.8 62,50.3 68,51.1 74,51.9 80,52.3 86,52.1 92,51.5 98,50.6 104,49.9 110,49.7 116,50.0 122,50.7 128,51.6 134,52.2 140,52.3 146,51.8 152,51.0 158,50.2 164,49.7 170,49.8 176,50.4 182,51.2 188,52.0 194,52.3 200,52.1 206,51.4 212,50.5 218,49.9 224,49.7 230,50.1 236,50.9 242,51.7 248,52.2 254,52.2 260,51.7 266,50.9 272,50.1 278,49.7 284,49.9" fill="none" stroke-width="0.71"/><polyline points="14,55.1 20,54.5 26,53.7 32,53.0 38,52.7 44,53.0 50,53.7 56,54.6 62,55.2 68,55.3 74,54.8 80,54.0 86,53.2 92,52.7 98,52.8 104,53.4 110,54.2 116,55.0 122,55.3 128,55.1 134,54.4 140,53.5 146,52.9 152,52.7 158,53.1 164,53.9 170,54.7 176,55.2 182,55.2 188,54.7 194,53.9 200,53.1 206,52.7 212,52.9 218,53.5 224,54.4 230,55.0 236,55.3 242,55.0 248,54.3 254,53.4 260,52.8 266,52.7 272,53.2 278,54.0 284,54.8" fill="none" stroke-width="0.78"/><polyline points="14,56.2 20,55.7 26,55.8 32,56.4 38,57.2 44,58.0 50,58.3 56,58.1 62,57.4 68,56.6 74,55.9 80,55.7 86,56.1 92,56.8 98,57.7 104,58.2 110,58.2 116,57.7 122,56.9 128,56.1 134,55.7 140,55.9 146,56.5 152,57.3 158,58.0 164,58.3 170,58.0 176,57.3 182,56.4 188,55.8 194,55.7 200,56.2 206,57.0 212,57.8 218,58.3 224,58.2 230,57.6 236,56.8 242,56.0 248,55.7 254,55.9 260,56.6 266,57.5 272,58.1 278,58.3 284,57.9" fill="none" stroke-width="0.85"/><polyline points="14,59.1 20,59.8 26,60.6 32,61.2 38,61.2 44,60.8 50,59.9 56,59.1 62,58.7 68,58.8 74,59.5 80,60.3 86,61.0 92,61.3 98,61.0 104,60.3 110,59.5 116,58.8 122,58.7 128,59.2 134,59.9 140,60.8 146,61.2 152,61.2 158,60.6 164,59.8 170,59.1 176,58.7 182,58.9 188,59.6 194,60.4 200,61.1 206,61.3 212,60.9 218,60.2 224,59.3 230,58.8 236,58.8 242,59.3 248,60.1 254,60.9 260,61.3 266,61.1 272,60.5 278,59.7 284,59.0" fill="none" stroke-width="0.92"/><polyline points="14,64.0 20,64.3 26,64.0 32,63.3 38,62.5 44,61.9 50,61.7 56,62.1 62,62.9 68,63.7 74,64.2 80,64.2 86,63.7 92,62.8 98,62.1 104,61.7 110,61.9 116,62.6 122,63.4 128,64.1 134,64.3 140,63.9 146,63.2 152,62.4 158,61.8 164,61.7 170,62.2 176,63.1 182,63.8 188,64.3 194,64.2 200,63.5 206,62.7 212,62.0 218,61.7 224,62.0 230,62.7 236,63.5 242,64.2 248,64.3 254,63.9 260,63.1 266,62.3 272,61.8 278,61.8 284,62.3" fill="none" stroke-width="0.99"/><polyline points="14,66.7 20,65.9 26,65.1 32,64.7 38,64.9 44,65.5 50,66.4 56,67.1 62,67.3 68,67.0 74,66.2 80,65.4 86,64.8 92,64.7 98,65.2 104,66.0 110,66.8 116,67.3 122,67.2 128,66.6 134,65.7 140,65.0 146,64.7 152,65.0 158,65.7 164,66.5 170,67.1 176,67.3 182,66.9 188,66.1 194,65.3 200,64.8 206,64.8 212,65.3 218,66.2 224,66.9 230,67.3 236,67.1 242,66.4 248,65.6 254,64.9 260,64.7 266,65.0 272,65.8 278,66.6 284,67.2" fill="none" stroke-width="1.06"/><polyline points="14,67.8 20,67.7 26,68.2 32,69.0 38,69.8 44,70.3 50,70.2 56,69.6 62,68.7 68,68.0 74,67.7 80,67.9 86,68.6 92,69.5 98,70.1 104,70.3 110,69.9 116,69.1 122,68.3 128,67.8 134,67.8 140,68.3 146,69.1 152,69.9 158,70.3 164,70.1 170,69.5 176,68.6 182,67.9 188,67.7 194,68.0 200,68.8 206,69.6 212,70.2 218,70.3 224,69.8 230,69.0 236,68.2 242,67.7 248,67.8 254,68.4 260,69.3 266,70.0 272,70.3 278,70.0 284,69.3" fill="none" stroke-width="1.13"/><polyline points="14,71.6 20,72.5 26,73.1 32,73.3 38,72.9 44,72.1 50,71.3 56,70.8 62,70.8 68,71.3 74,72.1 80,72.9 86,73.3 92,73.1 98,72.5 104,71.6 110,70.9 116,70.7 122,71.0 128,71.7 134,72.6 140,73.2 146,73.3 152,72.8 158,72.0 164,71.2 170,70.7 176,70.8 182,71.4 188,72.2 194,73.0 200,73.3 206,73.1 212,72.4 218,71.5 224,70.9 230,70.7 236,71.1 242,71.9 248,72.7 254,73.2 260,73.2 266,72.7 272,71.9 278,71.1 284,70.7" fill="none" stroke-width="1.20"/><polyline points="14,76.3 20,76.1 26,75.5 32,74.7 38,74.0 44,73.7 50,74.0 56,74.7 62,75.6 68,76.2 74,76.3 80,75.8 86,75.0 92,74.2 98,73.7 104,73.8 110,74.4 116,75.2 122,76.0 128,76.3 134,76.1 140,75.4 146,74.5 152,73.9 158,73.7 164,74.1 170,74.9 176,75.7 182,76.2 188,76.2 194,75.7 200,74.9 206,74.1 212,73.7 218,73.9 224,74.5 230,75.4 236,76.0 242,76.3 248,76.0 254,75.3 260,74.4 266,73.8 272,73.7 278,74.2 284,75.0" fill="none" stroke-width="1.27"/><path d="M92,52 L208,52 Q200,64 182,66 L118,66 Q100,64 92,52 Z" fill="#2a2619" stroke-width="1.4"/><line x1="104" y1="54" x2="105" y2="63" stroke-width=".6"/><line x1="110" y1="54" x2="111" y2="63" stroke-width=".6"/><line x1="116" y1="54" x2="117" y2="63" stroke-width=".6"/><line x1="122" y1="54" x2="123" y2="63" stroke-width=".6"/><line x1="128" y1="54" x2="129" y2="63" stroke-width=".6"/><line x1="134" y1="54" x2="135" y2="63" stroke-width=".6"/><line x1="140" y1="54" x2="141" y2="63" stroke-width=".6"/><line x1="146" y1="54" x2="147" y2="63" stroke-width=".6"/><line x1="152" y1="54" x2="153" y2="63" stroke-width=".6"/><line x1="158" y1="54" x2="159" y2="63" stroke-width=".6"/><line x1="164" y1="54" x2="165" y2="63" stroke-width=".6"/><line x1="170" y1="54" x2="171" y2="63" stroke-width=".6"/><line x1="176" y1="54" x2="177" y2="63" stroke-width=".6"/><line x1="182" y1="54" x2="183" y2="63" stroke-width=".6"/><line x1="188" y1="54" x2="189" y2="63" stroke-width=".6"/><line x1="194" y1="54" x2="195" y2="63" stroke-width=".6"/><line x1="92" y1="52" x2="208" y2="52" stroke-width="1.8"/><path d="M140,52 q2,-9 12,-9 q10,0 12,9 z" fill="#2a2619" stroke-width="1.1"/><path d="M168,52 q1,-6 8,-6 q8,0 9,6 z" fill="#2a2619" stroke-width="1.1"/><path d="M112,52 L113,36 Q114,31 118,31 Q122,31 123,36 L124,52 Z" fill="#c9bf9f" stroke="none"/><circle cx="118.5" cy="27.5" r="3.6" fill="#c9bf9f" stroke="none"/><path d="M113,25.5 L124,25.5 L122,23 L115,23 Z" fill="#c9bf9f" stroke="none"/><line x1="124" y1="34" x2="134" y2="70" stroke-width="1.6"/><line x1="60" y1="68" x2="90" y2="68" stroke-width=".8"/><line x1="70" y1="71" x2="96" y2="71" stroke-width=".8"/><line x1="212" y1="68" x2="236" y2="68" stroke-width=".8"/></svg><hr>'+
+  '<p class="pb">Near this site, about 1791, Michel Lacroix began carrying passengers and goods across the Detroit River for a fee. The first ferry license was not issued until seven years later. Lacroix held no license, and no record of his service survives. His papers were lost in the fire of 1805.</p>'+
+  '<div class="pv">Verified by 51 historians of the Detroit River Board of Historical Verification</div>'+
+  '<div class="pf">Reconstructed from later attestations.</div><hr>'+
+  '<div class="qr">'+qrsvg(25,74)+'<span>Scan for the record<br>Marker 0147</span></div>'+
+  '<div class="pc">DETROIT RIVER BOARD OF HISTORICAL VERIFICATION &middot; 2026</div></div>';
+}
+var SEC={
+ about:[["about","About the Board"],["standard","Standard of Attestation"],["appeals","Appeals"],["staff","Our Staff"],["trustees","Board of Trustees"],["careers","Careers at the Board"],["contact","Contact Us"]],
+ support:[["donate","Donate"],["member","Become a Member"],["volunteer","Volunteer"]]
+};
+function secnav(grp,cur){
+ return '<div class="box" style="max-width:340px"><h3>In this section</h3><ul style="margin:0;padding-left:1.1em;font-size:15.5px">'+SEC[grp].map(function(x){return '<li>'+(x[0]===cur?'<b>'+x[1]+'</b>':'<a href="#'+x[0]+'">'+x[1]+'</a>')+'</li>'}).join("")+'</ul></div>';
+}
+function vSub(r){
+ var g=SEC.about.some(function(x){return x[0]===r})?"about":"support",out="";
+ var bc=g==="about"?[["About the Board","#about"]]:[["Support"]];
+ if(r==="standard") out='<h1>Standard of Attestation</h1><p class="itemline">Last updated March 14, 2025</p><p>A claim is verified when 51 independent historians attest that the evidence assembled for it is sufficient. A finding with fewer than 51 attestations is marked pending.</p><p>Any historian holding an appointment, a curatorship, or a record of published work in a relevant field may attest. Attestors work independently and may not review a claim in which they have a financial interest.</p><h3>When the primary records are lost</h3><p>Early Detroit lost most of its written record in the fire of 1805. Where originals do not survive, the Board assembles a reconstruction from later descriptions and submits it for attestation. The attestations then stand in for the lost records, and the claim is verified on the same footing as one supported by surviving documents.</p><h3>Withdrawals</h3><p>An attestor may withdraw at any time. A withdrawal returns the finding to pending until a replacement attestation is received.</p>';
+ else if(r==="appeals") out='<h1>Appeals</h1><p class="itemline">Last updated March 14, 2025</p><p>A finding may be appealed by any researcher who produces a surviving primary record that contradicts it.</p><p>Appeals that rest on the absence of records are not accepted. Appeals should state the verification statement number, describe the record, and say where it is held.</p><p>No appeal has been filed against VS-2025-0147.</p>';
+ else if(r==="staff") out='<h1>Our Staff</h1><p class="itemline">Board Main Phone Line: (313) 555-0147</p><div class="staff"><h2 style="margin-top:6px">Administration</h2><p><b>Margaret L. Tennant</b>, Executive Director<br><b>Karen S. Whitaker</b>, Executive Assistant to the Director | Board Liaison | Volunteer Coordinator<br><b>Erica J. Balsam</b>, Director of Operations</p><h2 style="margin-top:26px">Collections and Research</h2><p>Reference Desk: (313) 555-0147<br><b>David R. Pelletier-Boyd</b>, Reference Archivist<br><b>Joyce A. Hammond</b>, Registrar of Findings<br><b>Tom Reyes</b>, Collections Assistant<br><b>Alicia Fontaine-Moore</b>, Digital Records Coordinator</p><h2 style="margin-top:26px">Development</h2><p>Development Office: (313) 555-0163<br><b>Gerald F. Marsh</b>, Director of Development<br><b>Lynn Okafor-Hale</b>, Membership Coordinator</p></div>';
+ else if(r==="trustees") out='<h1>Board of Trustees</h1><p class="itemline">Trustees serve three-year terms</p><div class="staff"><p><b>Dr. Eleanor Whitfield-Crane</b>, Chair<br><b>Robert J. Dumont</b>, Vice Chair<br><b>Anne-Marie Gagnon</b>, Secretary<br><b>Paul A. Lindenmeyer</b>, Treasurer<br><b>Dr. Samuel Okonkwo-Reyes</b>, Trustee<br><b>Helen M. Kowalski</b>, Trustee<br><b>Dr. Thomas H. Ashworth</b>, Trustee</p></div><p>The Board of Trustees meets quarterly. Minutes are available at the reference desk.</p>';
+ else if(r==="careers") out='<h1>Careers at the Board</h1><p class="itemline">Current openings</p><p>There are no open positions at this time.</p><p>The Board accepts résumés for the Collections Assistant and Digital Records Coordinator roles on a rolling basis. Please call the reference desk at (313) 555-0147.</p><p>Volunteer opportunities are listed on the <a href="#volunteer">Volunteer</a> page.</p>';
+ else if(r==="contact") out='<h1>Contact Us</h1><p class="itemline">Reference Collection</p><figure class="photo"><img src="img/board-building.jpg" alt="The limestone and brick building that houses the reference collection" width="1152" height="864" loading="lazy"><figcaption>The building of the reference collection. <span class=\"gen\">Image generated for this project.</span></figcaption></figure><h2 style="margin-top:6px">Reference desk</h2><p>Detroit River Board of Historical Verification<br>Reference Collection<br>Detroit, MI 48226<br>(313) 555-0147</p><h2>Hours</h2><p>Tuesday to Thursday, 10 a.m. to 4 p.m., by appointment. The collection is closed December 24 through January 2.</p><h2>Request an appointment</h2><p>Call the reference desk and state the verification statement number or finding aid identifier you wish to consult. Appointments are confirmed by phone.</p><h2>Newsletter</h2><p>The Board sends a newsletter four times a year. To subscribe, ask at the reference desk.</p><h2>Development Office</h2><p>(313) 555-0163</p>';
+ else if(r==="donate") out='<h1>Donate</h1><p class="itemline">Support the reference collection</p><p>The Board is funded by member dues and private gifts. Gifts support the cataloguing of finding aids and the upkeep of the reference collection.</p><p>Gifts are not accepted online at this time. To give, please call the Development Office at (313) 555-0163.</p>';
+ else if(r==="member") out='<h1>Become a Member</h1><p class="itemline">Individual and institutional memberships</p><p>Members receive the quarterly newsletter, priority for reference appointments, and an invitation to the annual meeting of the Board.</p><p>To join, call the Development Office at (313) 555-0163.</p>';
+ else if(r==="volunteer") out='<h1>Volunteer</h1><p class="itemline">Help with the reference collection</p><p>Volunteers help with scanning, cataloguing and the reference desk, usually on Tuesdays and Thursdays. No experience is required.</p><p>To volunteer, call the reference desk at (313) 555-0147 and ask for the Volunteer Coordinator.</p>';
+ else if(r==="legal") out='<h1>Privacy, Cookies and Terms</h1><p class="itemline">Last updated March 14, 2025</p><p>The Board collects no personal information through this website beyond the page views recorded by its web server. Cookies are used only to remember a dismissed notice. The text of this website may be cited by statement number and issue date. The Board does not require permission.</p>';
+ var h1=out.indexOf("</p>")+4;
+ return crumbs(bc.concat([[(/<h1>(.*?)<\/h1>/.exec(out)||[0,""])[1]]]))+out.slice(0,h1)+secnav(g,r)+out.slice(h1);
+}
+function vHome(){
+ return '<h1>Verifying the History of the Detroit River</h1><p class="itemline">An independent, non-profit review board established in 1958</p>'+
+ '<div class="feat"><div class="fp">'+plaque()+'</div><div class="ft"><div class="kk">Featured marker</div><h2>First Crossing</h2><p>Michel Lacroix, Boatman, fl. 1791–1805. Verification Statement VS-2025-0147, issued March 14, 2025 after review by 51 historians.</p><p><a class="btn" href="#marker">View the marker record</a></p></div></div>'+
+ '<h2>Explore the collection</h2><div class="tiles">'+
+ '<a class="tile" href="#statement"><b>Verification Statements</b><span>Numbered findings, with the evidence assembled for each.</span></a>'+
+ '<a class="tile" href="#roster"><b>Attestors</b><span>The 51 historians who reviewed the evidence, with their institutions.</span></a>'+
+ '<a class="tile" href="#finding-aid"><b>Finding Aids</b><span>Reconstructed papers, arranged in series.</span></a>'+
+ '<a class="tile" href="#sources"><b>Sources</b><span>Published works cited in the Board’s findings.</span></a></div>'+
+ '<h2>What we do</h2><p>The Detroit River Board of Historical Verification reviews claims about the history of the Detroit River region and issues numbered findings. A claim is verified when 51 independent historians attest that the evidence assembled for it is sufficient. Where a finding concerns a particular place, the Board installs a marker.</p>'+
+ '<p><a href="#about">About the Board and its Standard of Attestation</a></p>';
+}
+function vMarker(){
+ return crumbs([["Markers"],["Wayne County"],["Detroit"]])+
+ '<h1>First Crossing</h1><p class="itemline">Michel Lacroix, Boatman &nbsp;|&nbsp; Detroit, Wayne County, Michigan</p>'+
+ '<div class="object"><figure><img src="img/marker-plaque.jpg" alt="The First Crossing marker, a bronze plaque on a granite post beside the Detroit River" width="1600" height="1200" style="display:block;width:100%;height:auto;border:1px solid #b9ad8c"><figcaption>1. First Crossing Marker. Photographed by Board staff, May 2026. Marker is on the Detroit RiverWalk. <span class="gen">Image generated for this project.</span></figcaption></figure>'+
+ '<div><div class="box"><h3>Verification</h3><p style="margin:0 0 8px;font-size:14px">This marker was verified under the Board’s Standard of Attestation.</p><ul style="margin:0;padding-left:1.1em;font-size:14px"><li><a href="#statement">Verification Statement VS-2025-0147</a></li><li><a href="#roster">51 attestors</a></li><li><a href="#finding-aid">Finding aid DRBHV-FA-0147</a></li></ul></div>'+
+ '<div class="box"><h3>Share this page</h3><p style="margin:0;font-size:14px"><a href="#marker">Link to this marker</a><br><a href="#about">Report an error on this page</a></p></div></div></div>'+
+ '<h2>Inscription</h2><div class="inscr"><p><b>First Crossing.</b> Michel Lacroix, Boatman, fl. 1791–1805.</p>'+
+ '<p>Near this site, about 1791, Michel Lacroix began carrying passengers and goods across the Detroit River for a fee. The first ferry license was not issued until seven years later. Lacroix held no license, and no record of his service survives. His papers were lost in the fire of 1805.</p>'+
+ '<p>Verified by 51 historians of the Detroit River Board of Historical Verification.</p><p style="margin:0"><i>Reconstructed from later attestations.</i></p></div>'+
+ '<h2>Other findings of the Board</h2><div class="tw"><table class="list rel"><thead><tr><th>Statement</th><th>Title</th><th>Field</th><th>Attestations</th><th>Status</th></tr></thead><tbody>'+
+ '<tr><td>VS-2025-0147</td><td>First Crossing: Michel Lacroix</td><td>Settlement and trade</td><td>51 of 51</td><td><span class="st v">Verified</span></td></tr>'+
+ '<tr><td>VS-2024-0112</td><td>The Spring Wells Landing</td><td>Waterways</td><td>51 of 51</td><td><span class="st v">Verified</span></td></tr>'+
+ '<tr><td>VS-2024-0098</td><td>The Fur Warehouse at the Foot of Griswold</td><td>Commerce</td><td>51 of 51</td><td><span class="st v">Verified</span></td></tr>'+
+ '<tr><td>VS-2025-0153</td><td>The Winter Crossing of 1799</td><td>Waterways</td><td>37 of 51</td><td><span class="st p">Pending</span></td></tr>'+
+ '<tr><td>VS-2026-0161</td><td>The Bell of the Old Mission</td><td>Settlement and trade</td><td>12 of 51</td><td><span class="st p">Pending</span></td></tr></tbody></table></div>'+
+ '<dl class="mk"><dt>Erected:</dt><dd>2026 by the Detroit River Board of Historical Verification. (Marker Number V0147.)</dd>'+
+ '<dt>Topics and series:</dt><dd>This marker is listed in these topic lists: Settlements and Settlers; Waterways and Vessels; Disasters and Fires. A significant historical year for this entry is 1791.</dd>'+
+ '<dt>Location:</dt><dd>Marker is in Detroit, Michigan, in Wayne County. It is in Downtown Detroit. This marker is on the Detroit RiverWalk.</dd>'+
+ '<dt>Regionally:</dt><dd>This marker is in Southeast Michigan and in Greater Detroit.</dd>'+
+ '<dt>Verification:</dt><dd><a href="#statement">Verification Statement VS-2025-0147</a>, issued March 14, 2025. 51 attestations received.</dd></dl>'+
+ '<p class="pgnote">Credits. This page was last revised on March 14, 2025. Marker text and photographs © Detroit River Board of Historical Verification. <a href="#marker">Back to top</a></p>';
+}
+function vAbout(){
+ return crumbs([["About the Board"]])+
+ '<h1>About the Board</h1><p class="itemline">Last updated March 14, 2025</p>'+secnav("about","about")+'<figure class="photo"><img src="img/reading-room.jpg" alt="The reference reading room with oak tables and green banker&#39;s lamps" width="1152" height="864" loading="lazy"><figcaption>The reading room of the reference collection. <span class="gen">Image generated for this project.</span></figcaption></figure>'+
+ '<h2 style="margin-top:6px">Our Mission</h2><p>The Detroit River Board of Historical Verification is an independent, non-profit body established in 1958 to review claims about the history of the Detroit River region and to issue numbered findings. The Board maintains a reference collection of finding aids, attestations and published commentary, and installs markers where a verified claim concerns a particular place.</p>'+
+ '<h2 id="standard">Standard of Attestation</h2><p>A claim is verified when 51 independent historians attest that the evidence assembled for it is sufficient. A finding with fewer than 51 attestations is marked pending.</p>'+
+ '<p>Any historian holding an appointment, a curatorship, or a record of published work in a relevant field may attest. Attestors work independently and may not review a claim in which they have a financial interest.</p>'+
+ '<h3>When the primary records are lost</h3><p>Early Detroit lost most of its written record in the fire of 1805. Where originals do not survive, the Board assembles a reconstruction from later descriptions and submits it for attestation. The attestations then stand in for the lost records, and the claim is verified on the same footing as one supported by surviving documents.</p>'+
+ '<h3>Withdrawals</h3><p>An attestor may withdraw at any time. A withdrawal returns the finding to pending until a replacement attestation is received. No attestation has been withdrawn from VS-2025-0147.</p>'+
+ '<h3>Appeals</h3><p>A finding may be appealed by any researcher who produces a surviving primary record that contradicts it. Appeals that rest on the absence of records are not accepted.</p>'+
+ '<h3>Citation policy</h3><p>Findings may be cited by statement number and issue date. The Board does not require permission.</p>'+
+ '<h2>Our Staff</h2><div class="staff"><p>Board Main Phone Line: (313) 555-0147</p>'+
+ '<h2 style="margin-top:26px">Administration</h2><p><b>Margaret L. Tennant</b>, Executive Director<br><b>Karen S. Whitaker</b>, Executive Assistant to the Director | Board Liaison | Volunteer Coordinator<br><b>Erica J. Balsam</b>, Director of Operations</p>'+
+ '<h2 style="margin-top:26px">Collections and Research</h2><p>Reference Desk: (313) 555-0147<br><b>David R. Pelletier-Boyd</b>, Reference Archivist<br><b>Joyce A. Hammond</b>, Registrar of Findings<br><b>Tom Reyes</b>, Collections Assistant<br><b>Alicia Fontaine-Moore</b>, Digital Records Coordinator</p>'+
+ '<h2 style="margin-top:26px">Development</h2><p>Development Office: (313) 555-0163<br><b>Gerald F. Marsh</b>, Director of Development<br><b>Lynn Okafor-Hale</b>, Membership Coordinator</p></div>'+
+ '<h2>Board of Trustees</h2><div class="staff"><p><b>Dr. Eleanor Whitfield-Crane</b>, Chair<br><b>Robert J. Dumont</b>, Vice Chair<br><b>Anne-Marie Gagnon</b>, Secretary<br><b>Paul A. Lindenmeyer</b>, Treasurer<br><b>Dr. Samuel Okonkwo-Reyes</b>, Trustee<br><b>Helen M. Kowalski</b>, Trustee<br><b>Dr. Thomas H. Ashworth</b>, Trustee</p></div>'+
+ '<h2>Contact Us</h2><p>Reference desk: (313) 555-0147. Tuesday to Thursday, 10 a.m. to 4 p.m., by appointment. Researchers should state the statement number or finding aid identifier when requesting an appointment.</p>'+
+ '<p style="font-size:15px;color:#555;margin-top:30px">Privacy Policy, Cookie Policy and Terms and Conditions are available at the reference desk. Questions about this website are answered in its <a href="#colophon">colophon</a>.</p>';
+}
+function vStatement(){
+ return crumbs([["Markers","#marker"],["Verification statement"]])+
+ '<h1>First Crossing: Michel Lacroix</h1><p class="itemline">Verification statement VS-2025-0147 &nbsp;|&nbsp; Issued March 14, 2025 &nbsp;|&nbsp; Status: Verified (51 of 51 attestations)</p>'+
+ '<div class="object"><figure>'+MAP+'<figcaption>Image 1 of 1. A sketch of the river and landing, reconstructed by Board staff from descriptions in attestations 03, 12 and 29. Not an original document.</figcaption></figure>'+
+ '<div><div class="box"><h3>Cite this record</h3><p class="cite" id="cite">Detroit River Board of Historical Verification. 2025. “First Crossing: Michel Lacroix.” Verification Statement VS-2025-0147. Detroit, MI.</p><button class="btn" id="copy" type="button">Copy citation</button> <span id="copied" role="status" style="font-size:13px;color:#555"></span></div>'+
+ '<div class="box"><h3>Browse this finding</h3><ul style="margin:0;padding-left:1.1em"><li><a href="#roster">The 51 attestations</a></li><li><a href="#finding-aid">Finding aid DRBHV-FA-0147</a></li><li><a href="#sources">Sources cited</a></li><li><a href="#about">Standard of attestation</a></li></ul></div></div></div>'+
+ '<h2>Description</h2>'+
+ '<p>Finding that Michel Lacroix, a boatman, carried passengers and goods across the Detroit River for a fee beginning about 1791, seven years before the first ferry license was issued, and that he was never licensed. No contemporary record of the service survives. The settlement burned on June 11, 1805, and with it most of what had been written down.</p>'+
+ '<p>The finding rests on a reconstruction of five series of lost records (see the <a href="#finding-aid">finding aid</a>) and on the attestations of 51 historians, each of whom reviewed at least two of the series and found the evidence sufficient. No attestation has been withdrawn.</p>'+
+ '<h2>Record Details</h2>'+
+ '<table class="meta"><tbody>'+
+ '<tr><th scope="row">Title</th><td>First Crossing: Michel Lacroix</td></tr>'+
+ '<tr><th scope="row">Alternative title</th><td>The Lacroix ferry; Michael Cross, boatman</td></tr>'+
+ '<tr><th scope="row">Creator</th><td>Detroit River Board of Historical Verification</td></tr>'+
+ '<tr><th scope="row">Contributors</th><td>51 attestors (<a href="#roster">roster</a>)</td></tr>'+
+ '<tr><th scope="row">Subject</th><td>Lacroix, Michel, fl. 1791–1805; Ferries — Detroit River — History; Detroit (Mich.) — History — Fire, 1805; Boatmen — Michigan — Detroit</td></tr>'+
+ '<tr><th scope="row">Date of claim</th><td>circa 1791–1805</td></tr>'+
+ '<tr><th scope="row">Date issued</th><td>2025-03-14</td></tr>'+
+ '<tr><th scope="row">Coverage</th><td>Detroit River, Michigan and Ontario</td></tr>'+
+ '<tr><th scope="row">Type</th><td>Verification statement</td></tr>'+
+ '<tr><th scope="row">Language</th><td>English</td></tr>'+
+ '<tr><th scope="row">Identifier</th><td>VS-2025-0147 (Marker 0147)</td></tr>'+
+ '<tr><th scope="row">Relation</th><td>Finding aid DRBHV-FA-0147</td></tr>'+
+ '<tr><th scope="row">Primary records extant</th><td>0 of 5 series</td></tr>'+
+ '<tr><th scope="row">Rights</th><td>Open for citation with attribution.</td></tr>'+
+ '</tbody></table>';
+}
+
+function rosterRows(){
+ var q=rs.q.trim().toLowerCase();
+ var list=H.filter(function(h){
+  if(rs.field!=="all"&&h.field!==rs.field) return false;
+  return !q||(h.name+" "+h.inst+" "+h.field+" "+h.title).toLowerCase().indexOf(q)>-1;
+ });
+ list.sort(function(a,b){return rs.sort==="name"?a.last.localeCompare(b.last):rs.sort==="date"?a.ts-b.ts:a.i-b.i});
+ var per=20,pages=Math.max(1,Math.ceil(list.length/per));if(rs.page>pages)rs.page=1;
+ var slice=list.slice((rs.page-1)*per,rs.page*per);
+ $("#cnt").textContent=list.length?"Showing "+((rs.page-1)*per+1)+"–"+Math.min(rs.page*per,list.length)+" of "+list.length:"0 results";
+ var pg="";if(pages>1){for(var p=1;p<=pages;p++)pg+='<button type="button" data-p="'+p+'"'+(p===rs.page?' aria-current="true"':'')+'>'+p+'</button>'}
+ $("#pg").innerHTML=pg?'Page: '+pg:"";
+ return slice.map(function(h){
+  return '<tr><td>'+h.no+'</td><td><a href="#'+h.id+'">'+esc(h.last)+', '+esc(h.first)+'</a></td><td>'+esc(h.inst)+'</td><td>'+esc(h.field)+'</td><td>'+esc(h.date)+'</td></tr>';
+ }).join("")||'<tr><td colspan="5" style="padding:18px">No attestors match your search.</td></tr>';
+}
+function vRoster(){
+ var fc=fieldCounts();
+ var opts=FIELD.map(function(f){return '<option value="'+esc(f)+'"'+(rs.field===f?' selected':'')+'>'+esc(f)+' ('+fc[f]+')</option>'}).join("");
+ return crumbs([["Markers","#marker"],["Verification statement","#statement"],["Attestors"]])+
+ '<h1>Attestors</h1><p class="itemline">Verification statement VS-2025-0147 &nbsp;|&nbsp; 51 records</p>'+
+ '<p>Historians who attested that the evidence assembled for the First Crossing of Michel Lacroix is sufficient. Select a name to see the attestation form as received.</p>'+
+ '<div class="tools"><label for="rq">Search attestors<input id="rq" type="search" value="'+esc(rs.q)+'"></label>'+
+ '<label for="rf">Field<select id="rf"><option value="all">All fields (51)</option>'+opts+'</select></label>'+
+ '<label for="rsort">Sort by<select id="rsort"><option value="n"'+(rs.sort==="n"?" selected":"")+'>Order received</option><option value="name"'+(rs.sort==="name"?" selected":"")+'>Surname</option><option value="date"'+(rs.sort==="date"?" selected":"")+'>Date received</option></select></label>'+
+ '<span class="count" id="cnt" role="status"></span></div>'+
+ '<div class="tw"><table class="list"><thead><tr><th>No.</th><th>Name</th><th>Affiliation</th><th>Field</th><th>Date received</th></tr></thead><tbody id="rows"></tbody></table></div><div class="pg" id="pg"></div>';
+}
+function initRoster(){
+ var rows=$("#rows");rows.innerHTML=rosterRows();
+ function up(){rows.innerHTML=rosterRows()}
+ $("#rq").addEventListener("input",function(e){rs.q=e.target.value;rs.page=1;up()});
+ $("#rf").addEventListener("change",function(e){rs.field=e.target.value;rs.page=1;up()});
+ $("#rsort").addEventListener("change",function(e){rs.sort=e.target.value;rs.page=1;up()});
+ $("#pg").addEventListener("click",function(e){var p=e.target.getAttribute&&e.target.getAttribute("data-p");if(p){rs.page=+p;up()}});
+}
+
+function vBio(h){
+ var prev=H[h.i-1],next=H[h.i+1];
+ var rel=H.filter(function(o){return o.field===h.field&&o.i!==h.i}).slice(0,4);
+ var wrote=[];SRC.forEach(function(s,k){if(s.au===h.i+1)wrote.push(k)});
+ return crumbs([["Markers","#marker"],["Attestors","#roster"],[h.name]])+
+ '<h1>'+esc(h.last)+', '+esc(h.first)+'</h1><p class="itemline">Attestation '+h.no+' of 51 &nbsp;|&nbsp; Verification statement VS-2025-0147 &nbsp;|&nbsp; Received '+esc(h.date)+'</p>'+
+ '<div class="object"><figure>'+formScan(h)+'<figcaption>Form AT-1 as received. Scan, 1 page.</figcaption></figure>'+
+ '<div class="box"><h3>Attestor</h3><p style="margin:0 0 6px"><b>'+esc(h.name)+'</b><br>'+esc(h.title)+'<br>'+esc(h.inst)+'</p><p style="margin:0;font-size:13.5px;color:#555">Field: '+esc(h.field)+'</p></div></div>'+
+ '<h2>Basis of attestation</h2>'+
+ '<p>The attestor reviewed the Board’s reconstruction of '+h.basis.map(function(b){return '<a href="#finding-aid">series '+b+'</a>'}).join(" and ")+' and the published commentary listed in the <a href="#sources">sources</a>, and found the evidence sufficient. The primary records for both series were lost in the fire of 1805.</p>'+
+ (wrote.length?'<p>'+esc(h.last)+' is also the author of '+wrote.map(function(k){return '<a href="#s'+(k+1)+'">source '+(k+1)+'</a>'}).join(" and ")+', which the Board cites in this finding.</p>':'')+
+ '<h2>Other attestors in this field</h2><ul style="margin:0;padding-left:1.2em">'+rel.map(function(o){return '<li><a href="#'+o.id+'">'+esc(o.last)+', '+esc(o.first)+'</a>, '+esc(o.inst)+'</li>'}).join("")+'</ul>'+
+ '<p style="margin-top:24px;display:flex;justify-content:space-between;gap:12px"><span>'+(prev?'<a href="#'+prev.id+'">&lt; Previous: '+esc(prev.last)+'</a>':'')+'</span><span>'+(next?'<a href="#'+next.id+'">Next: '+esc(next.last)+' &gt;</a>':'<a href="#roster">Back to list &gt;</a>')+'</span></p>';
+}
+
+function vFinding(){
+ return crumbs([["Finding aids"],["DRBHV-FA-0147"]])+
+ '<h1>Lacroix, Michel. Papers, reconstructed</h1><p class="itemline">Finding aid DRBHV-FA-0147 &nbsp;|&nbsp; Reference collection &nbsp;|&nbsp; Accessioned March 14, 2025</p>'+
+ '<figure class="photo"><img src="img/archive-boxes.jpg" alt="Gray archival boxes with a folder of papers pulled partly out" width="1152" height="864" loading="lazy"><figcaption>Series boxes of the reference collection awaiting rehousing. <span class="gen">Image generated for this project.</span></figcaption></figure>'+
+ '<h2 style="margin-top:6px">Collection summary</h2>'+
+ '<table class="meta"><tbody>'+
+ '<tr><th scope="row">Creator</th><td>Lacroix, Michel (fl. 1791–1805)</td></tr>'+
+ '<tr><th scope="row">Also indexed as</th><td>Cross, Michael; La Croix, Michel; Lacross, Mitchell</td></tr>'+
+ '<tr><th scope="row">Title</th><td>Papers, reconstructed</td></tr>'+
+ '<tr><th scope="row">Dates</th><td>1791–1805</td></tr>'+
+ '<tr><th scope="row">Extent</th><td>Original: none extant. Reconstruction: 51 attestations; 5 series</td></tr>'+
+ '<tr><th scope="row">Languages</th><td>French, English</td></tr>'+
+ '<tr><th scope="row">Repository</th><td>Board Reference Collection, Detroit</td></tr>'+
+ '<tr><th scope="row">Access</th><td>Open to researchers. No restrictions.</td></tr></tbody></table>'+
+ '<h2>Biographical note</h2>'+
+ '<p>Michel Lacroix worked as a boatman on the Detroit River beginning about 1791. His birth and burial are not recorded. According to the attestations he carried passengers and goods, and in three accounts livestock, between the settlement and the opposite shore, and charged a fee. He held no license, and the licensing records that begin later make no mention of him.</p>'+
+ '<p>English-language sources of the period rendered French names freely. Lacroix appears as Michael Cross in later English accounts, and as La Croix and Lacross in transcriptions. A search under one spelling often does not find the others. Researchers should search all four.</p>'+
+ '<h2>Scope and contents</h2>'+
+ '<p>The original papers were lost in the fire of June 11, 1805. This collection is reconstructed from 51 later attestations. Each attestor reviewed a description of at least two of the series listed below.</p>'+
+ '<div class="docs"><figure>'+ledgerScan()+'<figcaption>Series A. Reconstructed page of the ferry ledger, May 1792, prepared by Board staff from descriptions in attestations 03, 09 and 31. Not an original.</figcaption></figure>'+
+ '<figure>'+faresScan()+'<figcaption>Series D. Reconstructed text of the posted fee table, from attestations 22 and 37. Not an original.</figcaption></figure></div>'+
+ '<h2>Arrangement</h2>'+
+ SER.map(function(s,k){
+   var ids=whoBy(s.id);
+   return '<details class="series"'+(k===0?' open':'')+'><summary>Series '+s.id+'. '+esc(s.t)+'</summary><div><p style="margin:0 0 6px">'+esc(s.d)+'</p><p style="margin:0;color:#555">Condition: not extant (lost 1805). Described in '+ids.length+' attestations:</p>'+chips(ids)+'</div></details>';
+ }).join("")+
+ '<h2>Provenance</h2><p>The series were reconstructed by the Board from the descriptions given in the attestations and from the commentary listed in the <a href="#sources">sources</a>. No original has been examined by the Board.</p>'+
+ '<h2>Related material</h2><p>See the <a href="#statement">verification statement</a>, the list of <a href="#roster">attestors</a>, and the <a href="#sources">sources</a>.</p>';
+}
+
+function vSources(){
+ return crumbs([["Markers","#marker"],["Sources"]])+
+ '<h1>Sources</h1><p class="itemline">Verification statement VS-2025-0147 &nbsp;|&nbsp; 8 works</p>'+
+ '<p>Published commentary relied on by the attestors, in the order in which it appeared. Authors who are also attestors are linked.</p>'+
+ '<ol class="bib">'+SRC.map(function(s,k){
+   var au=s.au?H[s.au-1]:null,nx=SRC[(k+1)%SRC.length],pv=(k+SRC.length-1)%SRC.length;
+   return '<li id="s'+(k+1)+'">'+(au?'<a href="#'+au.id+'">'+esc(au.last)+', '+esc(au.first)+'</a>. ':'Board of Historical Verification. ')+'“'+esc(s.t)+'.” <i>'+esc(s.j)+'</i>'+
+   '<span class="m">Cites: “'+esc(nx.t)+'” (no. '+(((k+1)%SRC.length)+1)+'). Cited by: no. '+(pv+1)+'.</span></li>';
+ }).join("")+'</ol>'+
+ '<p style="margin-top:20px;font-size:13px;color:#555">Where the English record gives the boatman’s name as Cross, works are indexed under both names.</p>';
+}
+
+function vSearch(){
+ var q=query.trim(),ql=q.toLowerCase(),out=[];
+ if(!q) return crumbs([["Search"]])+'<h1>Search the records</h1><p>Enter a name, field or institution in the search box at the top of the page.</p>';
+ if(/cross|la ?croix|lacross|lacroix|ferry|crossing|boatman/.test(ql)){
+   out.push(['First Crossing: Michel Lacroix','#statement','Verification statement VS-2025-0147. Variant names: Michael Cross, Michel La Croix, Mitchell Lacross.']);
+   out.push(['Lacroix, Michel. Papers, reconstructed','#finding-aid','Finding aid DRBHV-FA-0147. Five series, all lost in 1805.']);
+ }
+ H.forEach(function(h){if((h.name+" "+h.inst+" "+h.field).toLowerCase().indexOf(ql)>-1)out.push([h.last+", "+h.first,'#'+h.id,h.title+', '+h.inst+'. Attestation '+h.no+' of 51.'])});
+ return crumbs([["Search results"]])+'<h1>Search results</h1><p class="itemline">“'+esc(q)+'” &nbsp;|&nbsp; '+(out.length?out.length+' records':'no records')+'</p>'+
+ (out.length?'<ul class="res">'+out.slice(0,30).map(function(r){return '<li><a href="'+r[1]+'">'+esc(r[0])+'</a><div class="d">'+esc(r[2])+'</div></li>'}).join("")+'</ul>':'<p>No records match. Names in early Detroit records are indexed under several variants. Try Lacroix, Cross or La Croix.</p>');
+}
+
+function vColophon(){
+ var seen=Object.keys(visited).filter(function(k){return k!=="colophon"&&k!=="search"}).length;
+ var line=seen<=1?"You came straight here.":"Before this page you opened "+seen+" of the "+(TOTAL_PAGES-1)+" other pages on this site.";
+ var v=function(r){return !!visited[r]};
+ var anyBio=Object.keys(visited).some(function(k){return k.indexOf("h-")===0});
+ var tells=[
+  ["The plaque says so itself","The marker states that no record of Lacroix’s service survives. The text is on the plaque.","#marker",v("marker")],
+  ["“Independent” historians cite each other","The Standard counts 51 attestors as 51 independent confirmations, and the Sources page shows them citing one another in a circle.","#sources",v("sources")],
+  ["Appeals that cannot succeed","The Board refuses appeals based on missing records, so the one kind of evidence that could challenge the claim is ruled out.","#appeals",v("appeals")],
+  ["The finding aid lists lost papers","Every document on which the claim rests is listed as lost or destroyed.","#finding-aid",v("finding-aid")],
+  ["The attestors’ own pages","Each historian attests to a reconstruction, not to a record they have seen.","#roster",anyBio]
+ ];
+ var caught=tells.filter(function(t){return t[3]}).length;
+ var rows=tells.map(function(t){return '<tr><th scope="row">'+(t[3]?'Opened':'Not opened')+'</th><td><b>'+t[0]+'</b><br>'+t[1]+(t[3]?'':' <a href="'+t[2]+'">Look</a>')+'</td></tr>'}).join("");
+ return crumbs([["Colophon"]])+
+ '<div class="reveal"><div class="k">Colophon</div><h1>This is not real.</h1>'+
+ '<p style="font-size:18px">There was no Michel Lacroix ferry. There is no Detroit River Board of Historical Verification. None of the 51 historians exists, and none of them signed anything.</p>'+
+ '<p style="margin:0;font-weight:700">'+line+'</p></div>'+
+ '<h2>Why this was made</h2>'+
+ '<p>This is a discursive design project: an object built to make people think, not to sell or solve anything. I made a believable historical marker and a believable archive behind it to test one idea: <b>authority and numbers often stand in for validity.</b> We tend to accept a claim because of who backs it and how many of them there are, and to skip checking what they actually saw.</p>'+
+ '<p>The idea comes from a real episode. In October 2020, a letter signed by 51 former intelligence officials said a news story about a laptop had the hallmarks of a Russian information operation. The letter did not claim to know that. But 51 signers with titles carried it, and many people repeated it as if it were a finding. This project borrows that number and that form on purpose. It takes no side on the laptop. It asks what happens to a claim once a title and a count are attached to it.</p>'+
+ '<p>Fifty-one historians sounds like fifty-one checks. Here it is one claim repeated fifty-one times: they cite each other, and none of them holds a primary record. The plaque gave you the clue in its own text (“Reconstructed from later attestations”). I wanted to see how many people read that sentence, and how many read the bronze, the Board’s name and the number instead.</p>'+
+ '<p>I deceived you for the same reason an experiment hides its question: the claim only works as a test if it is believable. I used a harmless, invented subject so that no real person or tragedy was involved, and I ended on this page so nobody leaves misled. I am not saying that experts or large numbers are wrong. Most of the time they are right. The point is that trust is cheap to borrow and expensive to check, and a plaque can borrow it without lying outright.</p>'+
+ '<h2>How you did</h2>'+
+ '<p>The site left five clues in plain sight. Here is how your visit compares with them.</p>'+
+ '<table class="meta" style="max-width:640px"><tbody>'+rows+'</tbody></table>'+
+ '<p><b>You opened '+caught+' of 5 clue pages.</b> '+(caught===0?'You came straight to the reveal, so the site never had a chance to persuade you.':caught<3?'A reader who stops this early is left with the plaque’s authority and its number, and nothing else.':'You went further than most readers would. Note that every clue only exists to be read; having opened the page is not the same as having doubted it.')+'</p>'+
+ '<div id="cmp"></div>'+(setTimeout(function(){initCompare(caught)},0),'')+
+ '<p style="font-size:15px">This page does not record who you are. It counts, in your own browser, which pages you opened, and sends only that number (0 to 5) so it can be compared with other readers. No name, address or other identifier is sent.</p>'+
+ '<h2>Questions</h2><ol><li>At what page did you decide this was true?</li><li>What made you believe it: the plaque, the number 51, the Board’s name, the scanned forms, or the fact that it was a website?</li><li>Did you look for a single primary record? The site said on its first page that there are none.</li><li>If a friend had told you the same thing, how far would you have checked?</li></ol>'+
+ '<h2>What is real</h2><p>Detroit burned on June 11, 1805 and lost most of its early records. Accounts of the first ferry license disagree on the date and the holder. Real historical markers stand along the Detroit River, and real historians review claims using records. The 2020 letter of 51 former officials is also real.</p>'+
+ '<h2>What was made up</h2><p>The boatman and the claim; the Board, its crest and its Standard; all 51 attestors, their institutions and their signed forms; the sources and their authors; the finding aid and its series; the map, the ledger page and the fare table. All of the “scans” were drawn for this project, and the photographs (the marker, the building, the reading room, the archive boxes and the river) were generated with AI and edited. The engraving on the plaque is an illustration made for this project. Any match with a real person or institution is a coincidence.</p>'+
+ '<h2>About this project</h2><p><i>The Marked Record</i> is a discursive design project by Akeelah Jones for ARTDES 342 Discursive Design, Fall 2026, with Professor Bruce M. Tharp. The historical marker, its QR code and this site are one artifact. The site was built with the help of Claude, an AI assistant.</p>'+
+ '<p><a class="btn" href="#home">Return to the beginning</a></p>'+
+ '<table class="meta" style="max-width:460px;margin-top:20px"><tbody><tr><th scope="row">Pages you opened</th><td>'+seen+' of '+(TOTAL_PAGES-1)+'</td></tr><tr><th scope="row">Real archive</th><td>No</td></tr><tr><th scope="row">Real historians</th><td>0 of 51</td></tr><tr><th scope="row">Real fire</th><td>Yes, 1805</td></tr></tbody></table>';
+}
+
+/* ---------- router ---------- */
+function setNav(r){
+ var cur=r.indexOf("h-")===0?"roster":(["standard","appeals","staff","trustees","careers","contact","legal"].indexOf(r)>-1?"about":r);
+ Array.prototype.forEach.call(document.querySelectorAll("#nav a"),function(a){
+  if(a.getAttribute("data-r")===cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+ });
+}
+function render(){
+ var r=(location.hash||"#home").slice(1)||"home",html,t="Detroit River Board of Historical Verification";
+ var m=/^h-(\d\d)$/.exec(r),sm=/^s(\d)$/.exec(r);
+ if(m&&H[+m[1]-1]){var h=H[+m[1]-1];html=vBio(h);t=h.last+", "+h.first+" (Attestor "+h.no+")"}
+ else if(r==="roster"){html=vRoster();t="Attestors"}
+ else if(r==="finding-aid"){html=vFinding();t="Finding aid DRBHV-FA-0147"}
+ else if(r==="sources"||sm){r="sources";html=vSources();t="Sources"}
+ else if(r==="about"||r==="method"){r="about";html=vAbout();t="About the Board"}
+ else if(["standard","appeals","staff","trustees","careers","contact","donate","member","volunteer","legal"].indexOf(r)>-1){html=vSub(r);t=(/<h1>(.*?)<\/h1>/.exec(html)||[0,"Page"])[1]}
+ else if(r==="statement"){html=vStatement();t="Verification Statement VS-2025-0147"}
+ else if(r==="search"){html=vSearch();t="Search results"}
+ else if(r==="colophon"){html=vColophon();t="Colophon"}
+ else if(r==="marker"){html=vMarker();t="First Crossing, Marker 0147"}
+ else {r="home";html=vHome();t="Home"}
+ visited[r==="sources"?"sources":r]=1;
+ var KICK={home:"Welcome",marker:"Markers",statement:"Verification",roster:"Attestors",sources:"Sources","finding-aid":"Finding Aids",about:"The Board",standard:"The Board",appeals:"The Board",staff:"The Board",trustees:"The Board",careers:"The Board",contact:"The Board",donate:"Support",member:"Support",volunteer:"Support",legal:"The Board",search:"Search",colophon:"About this website"};
+ var ttl="",sub="",kk=(r.indexOf("h-")===0?"Attestors":KICK[r]||"Markers");
+ if(r==="colophon"){ttl="Colophon"}else{
+  var m1=/<h1>([\s\S]*?)<\/h1>/.exec(html);if(m1){ttl=m1[1];html=html.replace(m1[0],"")}
+  var m2=/<p class="itemline">([\s\S]*?)<\/p>/.exec(html);if(m2){sub=m2[1];html=html.replace(m2[0],"")}
+ }
+ var hp=(r==="home");document.querySelector(".hero").classList.toggle("hp",hp);$("#herobg").classList.toggle("ph",hp);
+ $("#hero").innerHTML='<p class="k">'+kk+'</p><h1>'+ttl+'</h1>'+(sub?'<p class="s">'+sub+'</p>':'');
+ view.innerHTML=html;
+ document.title=t+" | Detroit River Board of Historical Verification";
+ setNav(r);
+ if(r==="roster")initRoster();
+ if(r==="statement"){
+  $("#copy").addEventListener("click",function(){
+   var txt=$("#cite").textContent,out=$("#copied");
+   try{navigator.clipboard.writeText(txt).then(function(){out.textContent="Copied"},function(){out.textContent="Select the text to copy"})}catch(e){out.textContent="Select the text to copy"}
+  });
+ }
+ try{window.scrollTo(0,0)}catch(e){}
+}
+$("#findform").addEventListener("submit",function(e){
+ e.preventDefault();query=$("#q").value;
+ if(location.hash==="#search")render();else location.hash="search";
+});
+window.addEventListener("hashchange",render);
+$("#herobg").innerHTML=MAP.replace("<svg ",'<svg class="bg" preserveAspectRatio="xMidYMid slice" aria-hidden="true" ').replace(' role="img" aria-label="Sketch of the river and landing, reconstructed by the Board"','');
+["ckn","cky"].forEach(function(i){$("#"+i).addEventListener("click",function(){$("#ck").hidden=true})});
+$("#alertx").addEventListener("click",function(){$("#alert").style.display="none"});
+$("#chatb").addEventListener("click",function(){$("#chatp").classList.toggle("open")});
+render();
+})();
+</script>
+</body>
+</html>
